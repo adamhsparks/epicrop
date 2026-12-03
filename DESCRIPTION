@@ -1,7 +1,7 @@
 Type: Package
 Package: epicrop
 Title: SEIR Simulation Modelling of Crop Diseases
-Version: 1.0.1
+Version: 1.0.0
 Authors@R: c(
     person("Adam H.", "Sparks", , "adamhsparks@gmail.com", role = c("cre", "aut"),
            comment = c(ORCID = "0000-0002-0061-8359")),
@@ -20,24 +20,28 @@ Authors@R: c(
     person("Emerson", "Del Ponte", , "delponte@ufv.br", role = "aut",
            comment = c("Provided code for fetching era5 code via the 'r4pde' package and suggested fixes for several typos in the documentation", ORCID = "0000-0003-4398-409X"))
   )
-Description: Generic simulation modelling of crop diseases using a
-    Susceptible-Exposed-Infectious-Removed ('SEIR') model.  This type of
-    model was first described in botanical epidemiology by Zadoks (1971)
-    <doi:10.1094/Phyto-61-600> and implemented in the 'EPIRICE' model by
-    Savary et al. (2012) <doi:10.1016/j.cropro.2011.11.009> detailing the
-    model's development, use and results from modelling global unmanaged
-    epidemics of rice diseases for five major rice diseases, bacterial
-    blight, brown spot, leaf blast, sheath blight and tungro.  Specific
-    functions are provided to simulate all of these diseases with a
-    generic 'SEIR' model function that is suitable for parameterising for
-    use with other pathosystems as demonstrated in Savary et al. 2012 and
-    Kim et al. 2015 <doi:10.1016/j.agrformet.2015.01.011> along with two
-    wheat diseases, brown (leaf) rust and Septoria tritici blotch as
-    published in Savary et al. 2015 <doi:10.1007/s10658-015-0650-7>.
-    Based on a fork of the `cropsim` package that only provided the
-    EPIRICE model; enhanced functions for fetching and formatting weather
-    data from the NASA POWER and ERA5 databases are also provided to
-    simplify the process of running simulations.
+Description: Simulates crop disease epidemics using a generic
+    Susceptible-Exposed-Infectious-Removed ('SEIR') model. Zadoks (1971)
+    <doi:10.1094/Phyto-61-600> first described this model for plant
+    disease epidemiology. Savary et al. (2012)
+    <doi:10.1016/j.cropro.2011.11.009> later implemented it in the
+    'EPIRICE' rice-disease epidemic model and described its development,
+    use, and results from simulations of unmanaged epidemics of five major
+    rice diseases: bacterial blight, brown spot, leaf blast, sheath
+    blight, and tungro. The package includes functions to simulate these
+    rice diseases, as well as a generic SEIR function that can be
+    parameterised for other pathosystems, as demonstrated by Savary et al.
+    (2012) and Kim et al. (2015) <doi:10.1016/j.agrformet.2015.01.011>. It
+    also includes functions from 'EPIWHEAT', a wheat-disease epidemic
+    model, for two wheat diseases, brown (leaf) rust and Septoria tritici
+    blotch, described in Savary et al. (2015)
+    <doi:10.1007/s10658-015-0650-7>. Based on a fork of the 'cropsim'
+    package, which provided only the EPIRICE model, 'epicrop' also
+    provides functions to retrieve and format weather data from NASA (the
+    National Aeronautics and Space Administration) POWER (Prediction of
+    Worldwide Energy Resources) and ERA5, the fifth-generation reanalysis
+    produced by the European Centre for Medium-Range Weather Forecasts
+    (ECMWF).
 License: GPL (>= 3)
 URL: https://codeberg.org/adamhsparks/epicrop,
     https://adamhsparks.codeberg.page/epicrop
@@ -73,7 +77,7 @@ VignetteBuilder:
     knitr
 ByteCompile: TRUE
 Config/Needs/build: moodymudskipper/devtag
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/roxyglobals/filename: globals.R
 Config/roxyglobals/unique: FALSE
 Config/testthat/edition: 3
@@ -85,5 +89,5 @@ Roxygen: list(markdown = TRUE, roclets = c("collate", "namespace", "rd",
 X-schema.org-applicationCategory: Tools
 X-schema.org-keywords: crop-disease, plant-pathology,
     plant-disease-epidemiology, seir-model, compartmental-model,
-    disease-simulation, crop-modeling, crop-protection, epirice,
-    epiwheat, rice, wheat, nasa-power, era5, weather-data
+    disease-simulation, crop-modeling, crop-protection, epirice, epiwheat,
+    rice, wheat, nasa-power, era5, weather-data
