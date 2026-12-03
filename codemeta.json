@@ -2,13 +2,13 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "identifier": "epicrop",
-  "description": "Generic simulation modelling of crop diseases using a Susceptible-Exposed-Infectious-Removed ('SEIR') model. This type of model was first described in botanical epidemiology by Zadoks (1971) <doi:10.1094/Phyto-61-600> and implemented in the 'EPIRICE' model by Savary et al. (2012) <doi:10.1016/j.cropro.2011.11.009> detailing the model's development, use and results from modelling global unmanaged epidemics of rice diseases for five major rice diseases, bacterial blight, brown spot, leaf blast, sheath blight and tungro. Specific functions are provided to simulate all of these diseases with a generic 'SEIR' model function that is suitable for parameterising for use with other pathosystems as demonstrated in Savary et al. 2012 and Kim et al. 2015 <doi:10.1016/j.agrformet.2015.01.011> along with two wheat diseases, brown (leaf) rust and Septoria tritici blotch as published in Savary et al. 2015 <doi:10.1007/s10658-015-0650-7>. Based on a fork of the `cropsim` package that only provided the EPIRICE model; enhanced functions for fetching and formatting weather data from the NASA POWER and ERA5 databases are also provided to simplify the process of running simulations.",
+  "description": "Simulates crop disease epidemics using a generic Susceptible-Exposed-Infectious-Removed ('SEIR') model. Zadoks (1971) <doi:10.1094/Phyto-61-600> first described this model for plant disease epidemiology. Savary et al. (2012) <doi:10.1016/j.cropro.2011.11.009> later implemented it in the 'EPIRICE' rice-disease epidemic model and described its development, use, and results from simulations of unmanaged epidemics of five major rice diseases: bacterial blight, brown spot, leaf blast, sheath blight, and tungro. The package includes functions to simulate these rice diseases, as well as a generic SEIR function that can be parameterised for other pathosystems, as demonstrated by Savary et al. (2012) and Kim et al. (2015) <doi:10.1016/j.agrformet.2015.01.011>. It also includes functions from 'EPIWHEAT', a wheat-disease epidemic model, for two wheat diseases, brown (leaf) rust and Septoria tritici blotch, described in Savary et al. (2015) <doi:10.1007/s10658-015-0650-7>. Based on a fork of the 'cropsim' package, which provided only the EPIRICE model, 'epicrop' also provides functions to retrieve and format weather data from NASA (the National Aeronautics and Space Administration) POWER (Prediction of Worldwide Energy Resources) and ERA5, the fifth-generation reanalysis produced by the European Centre for Medium-Range Weather Forecasts (ECMWF).",
   "name": "epicrop: SEIR Simulation Modelling of Crop Diseases",
   "relatedLink": "https://adamhsparks.codeberg.page/epicrop",
   "codeRepository": "https://codeberg.org/adamhsparks/epicrop",
   "issueTracker": "https://codeberg.org/adamhsparks/epicrop/issues",
   "license": "https://spdx.org/licenses/GPL-3.0",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -417,7 +417,7 @@
   },
   "applicationCategory": "Tools",
   "keywords": ["crop-disease", "plant-pathology", "plant-disease-epidemiology", "seir-model", "compartmental-model", "disease-simulation", "crop-modeling", "crop-protection", "epirice", "epiwheat", "rice", "wheat", "nasa-power", "era5", "weather-data"],
-  "fileSize": "1443.527KB",
+  "fileSize": "1443.902KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
@@ -451,7 +451,7 @@
       "name": "{epicrop}: Simulation Modelling of Crop Diseases Using a Susceptible-Exposed-Infectious-Removed (SEIR) Model",
       "identifier": "10.5281/zenodo.5070395",
       "url": "https://codeberg.org/adamhsparks/epicrop",
-      "description": "R package version 1.0.1",
+      "description": "R package version 1.0.0",
       "@id": "https://doi.org/10.5281/zenodo.5070395",
       "sameAs": "https://doi.org/10.5281/zenodo.5070395"
     }
