@@ -227,7 +227,7 @@ wth_check <- format_wth(
 
 # Example 5: Error handling - demonstrating validation
 # This will fail (missing column)
-\dontrun{
+\donttest{
 bad_wth <- data.frame(
   date = seq(as.Date("2000-06-30"), as.Date("2000-07-05"), by = "day"),
   temp = c(25, 26, 24, 25, 27, 26),
@@ -246,7 +246,7 @@ format_wth(
 }
 
 # This will fail (duplicate dates)
-\dontrun{
+\donttest{
 dup_wth <- data.frame(
   date = c(as.Date("2000-06-30"),
            as.Date("2000-06-30"),
@@ -267,7 +267,7 @@ format_wth(
 }
 
 # This will fail (gaps in dates)
-\dontrun{
+\donttest{
 gap_wth <- data.frame(
   date = c(
     as.Date("2000-06-30"),

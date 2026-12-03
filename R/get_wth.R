@@ -207,7 +207,7 @@
 #' )
 #'
 #' # Example 7: Error handling
-#' \dontrun{
+#' \donttest{
 #' # This will fail (invalid coordinates)
 #' get_wth(
 #' lonlat = c(200, 95),  # Out of range
@@ -615,7 +615,7 @@ get_wth <- function(
 #' .validate_lonlat(c(-99.1828, 19.1296))     # CIMMYT, Mexico
 #'
 #' # Invalid (will error)
-#' \dontrun{
+#' \donttest{
 #' .validate_lonlat(c(200, 14))     # Longitude out of range
 #' .validate_lonlat(c(121.25))      # Length not 2
 #' .validate_lonlat(c("121", "14")) # Not numeric

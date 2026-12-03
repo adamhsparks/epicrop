@@ -173,7 +173,7 @@
 #'
 #' # Example 5: Error handling - demonstrating validation
 #' # This will fail (missing column)
-#' \dontrun{
+#' \donttest{
 #' bad_wth <- data.frame(
 #'   date = seq(as.Date("2000-06-30"), as.Date("2000-07-05"), by = "day"),
 #'   temp = c(25, 26, 24, 25, 27, 26),
@@ -192,7 +192,7 @@
 #' }
 #'
 #' # This will fail (duplicate dates)
-#' \dontrun{
+#' \donttest{
 #' dup_wth <- data.frame(
 #'   date = c(as.Date("2000-06-30"),
 #'            as.Date("2000-06-30"),
@@ -213,7 +213,7 @@
 #' }
 #'
 #' # This will fail (gaps in dates)
-#' \dontrun{
+#' \donttest{
 #' gap_wth <- data.frame(
 #'   date = c(
 #'     as.Date("2000-06-30"),

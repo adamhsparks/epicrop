@@ -232,7 +232,7 @@ legend(
 )
 
 # Example 7: Error handling
-\dontrun{
+\donttest{
 # This will fail (invalid coordinates)
 get_wth(
 lonlat = c(200, 95),  # Out of range

@@ -147,7 +147,7 @@
 #' y2001
 #'
 #' # Example 7: Error handling
-#' \dontrun{
+#' \donttest{
 #' # Invalid month (13)
 #' build_epicrop_emergence(2000, "-13-01")
 #' # Error: Invalid month_day value(s): -13-01
