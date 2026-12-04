@@ -41,6 +41,7 @@ Deduplication
 Diamantakis
 Dinand
 Dragani
+ECMWF
 EPIRICE
 EPIWHEAT
 ERA5
@@ -49,6 +50,7 @@ Elías
 Esker
 Eskridge
 Fabrice
+Figshare
 Finney
 Flemming
 Forsythe
@@ -198,10 +200,8 @@ ggplot2
 ggspatial
 hardcoding
 https
-img
 infective
 inoculum
-io
 joss
 kPa
 larc
@@ -218,7 +218,6 @@ nasa
 nasapower
 nrow
 oryzae
-parameterising
 params
 pathosystems
 photoperiod
