@@ -1,6 +1,9 @@
 ## Submission
 
-This is the first submission of {epicrop} to CRAN.
+This is a resubmission to CRAN with changes requested.
+
+- \dontrun has been replaced with \donttest in examples
+- The Description field has been edited to use single quotes properly and expand any acronyms
 
 ## R CMD check results
 
