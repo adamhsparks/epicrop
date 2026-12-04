@@ -425,6 +425,7 @@ tungro <- function(
 #'      main = "Rice Leaf Blast (Kim *et al.* 2015)",
 #'      xlab = "Days", ylab = "Intensity")
 #'
+#' @source <https://doi.org/10.6084/m9.figshare.1515055>
 modified_kim_leaf_blast <- function(
   wth,
   emergence,
@@ -486,6 +487,7 @@ modified_kim_leaf_blast <- function(
 #'      main = "Rice Sheath Blight (Kim *et al.* 2015)",
 #'      xlab = "Days", ylab = "Intensity")
 #'
+#' @source <https://doi.org/10.6084/m9.figshare.1515055>
 modified_kim_sheath_blight <- function(
   wth,
   emergence,

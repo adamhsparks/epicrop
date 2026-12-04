@@ -22,6 +22,11 @@
 \alias{brown_rust}
 \alias{stb}
 \title{Rice and Wheat Disease Models}
+\source{
+\url{https://doi.org/10.6084/m9.figshare.1515055}
+
+\url{https://doi.org/10.6084/m9.figshare.1515055}
+}
 \usage{
 bacterial_blight(
   wth,

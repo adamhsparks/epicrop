@@ -5,7 +5,7 @@
 # Simulation Modelling of Crop Diseases Using a Susceptible-Exposed-Infectious-Removed (SEIR) Model <img src="man/figures/logo.png" align="right"/>
 
 <!-- badges: start -->
-[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![DOI](https://zenodo.org/badge/58613738.svg)](https://zenodo.org/badge/latestdoi/58613738) [![Code Coverage: 96.7%](https://img.shields.io/badge/code_coverage-96.7%25-green)](#code-coverage) [![CRAN status](https://www.r-pkg.org/badges/version/epicrop)](https://CRAN.R-project.org/package=epicrop) <!-- badges: end -->
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![DOI](https://zenodo.org/badge/58613738.svg)](https://zenodo.org/badge/latestdoi/58613738) ![Code Coverage](inst/coverage.svg) [![CRAN status](https://www.r-pkg.org/badges/version/epicrop)](https://CRAN.R-project.org/package=epicrop) <!-- badges: end -->
 
 A fork of [{cropsim}](https://github.com/r-forge/cropsim/tree/master/pkg/cropsim) (Hijmans *et al.* 2009) designed to make using the EPIRICE model (Savary *et al.* 2012) for rice diseases easier to use and to implement the EPIWHEAT model in the same R package.
 This package provides easy to use functions to fetch weather data from NASA POWER, via the [{nasapower}](https://cran.r-project.org/package=nasapower) package (Sparks 2018) and ERA5 reanalysis data (Hersbach *et al.* 2020) (built in courtesy of Emerson Del Ponte) via [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) and predict disease intensity of five rice and two wheat diseases using a generic Susceptible-Exposed-Infectious-Removed (SEIR) model (Zadoks 1971) function, `seir()`.
@@ -145,13 +145,6 @@ Lastly, you can visualise the result of the model run.
 ``` r
 library(ggplot2)
 library(data.table)
-#> data.table 1.18.6.1 using 7 threads (see ?getDTthreads).  Latest news: r-datatable.com
-#> 
-#> Attaching package: 'data.table'
-#> 
-#> The following object is masked from 'package:base':
-#> 
-#>     %notin%
 
 # use rbindlist from {data.table} to create a single df for plotting
 bb_sim <- rbindlist(bb_sim, idcol = "source")
@@ -174,8 +167,8 @@ ggplot(
 ```
 
 <div class="figure">
-<img src="man/figures/README-plot-1.png" alt="Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649." width="100%" />
-<p class="caption">Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649.</p>
+<img src="man/figures/README-plot-1.png" alt="Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-12-04). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649." width="100%" />
+<p class="caption">Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-12-04). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649.</p>
 </div>
 
 # Meta
@@ -190,15 +183,15 @@ ggplot(
 
 
 ```
-#> epicrop Coverage: 96.72%
-#> R/interpolation.R: 80.34%
-#> R/validation.R: 84.62%
-#> R/format_wth.R: 91.18%
-#> R/get_wth.R: 94.12%
-#> R/leaf_wetness.R: 97.54%
-#> R/audpc.R: 97.83%
-#> R/run_epicrop_model.R: 99.26%
-#> R/seir.R: 99.32%
+#> epicrop Coverage: 96.27%
+#> R/interpolation.R: 80.58%
+#> R/validation.R: 86.96%
+#> R/format_wth.R: 91.94%
+#> R/get_wth.R: 93.66%
+#> R/leaf_wetness.R: 97.35%
+#> R/seir.R: 97.46%
+#> R/audpc.R: 97.50%
+#> R/run_epicrop_model.R: 99.07%
 #> R/build_epicrop_emergence.R: 100.00%
 #> R/disease_models.R: 100.00%
 #> R/epi_get_params.R: 100.00%
@@ -207,7 +200,7 @@ ggplot(
 
 ## Code of Conduct
 
-Please note that the epicrop project is released with a [Contributor Code of Conduct](https://codeberg.org/adamhsparks/epicrop/src/branch/main/CODE_OF_CONDUCT.md).
+Please note that the {epicrop} project is released with a [Contributor Code of Conduct](https://codeberg.org/adamhsparks/epicrop/src/branch/main/CODE_OF_CONDUCT.md).
 By contributing to this project, you agree to abide by its terms.
 
 ## Other Implementations in R
@@ -216,24 +209,65 @@ By contributing to this project, you agree to abide by its terms.
 
 - The EPIRICE model is also available from CRAN in the [{ZeBook}](https://cran.r-project.org/package=ZeBook) package (Brun *et al.* 2018) to accompany, "Working with dynamic crop models: methods, tools and examples for agriculture and environment" (Wallach *et al.* 2018).
 
+- The modified version used by Kim *et al.* (2015) is available from Figshare, <https://doi.org/10.6084/m9.figshare.1515055>.
+
 # References
 
-François Brun, David Makowski, Daniel Wallach, and James W Jones. (2018). *ZeBook: Working with Dynamic Models for Agriculture and Environment*. DOI: [10.32614/CRAN.package.ZeBook](https://doi.org/10.32614/CRAN.package.ZeBook) R package version 1.1, <https://CRAN.R-project.org/package=ZeBook>.
+François Brun, David Makowski, Daniel Wallach, and James W Jones.
+(2018).
+*ZeBook: Working with Dynamic Models for Agriculture and Environment*.
+DOI: [10.32614/CRAN.package.ZeBook](https://doi.org/10.32614/CRAN.package.ZeBook) R package version 1.1, <https://CRAN.R-project.org/package=ZeBook>.
 
-Hans Hersbach, Bill Bell, Paul Berrisford, Shoji Hirahara, András Horányi, Joaquín Muñoz-Sabater, Julien Nicolas, Carole Peubey, Raluca Radu, Dinand Schepers, Adrian Simmons, Cornel Soci, Saleh Abdalla, Xavier Abellan, Gianpaolo Balsamo, Peter Bechtold, Gionata Biavati, Jean Bidlot, Massimo Bonavita, Giovanna De Chiara, Per Dahlgren, Dick Dee, Michail Diamantakis, Rossana Dragani, Johannes Flemming, Richard Forbes, Manuel Fuentes, Alan Geer, Leopold Haimberger, Sean Healy, Robin J. Hogan, Elías Hólm, Marta Janisková, Sarah Keeley, Patrick Laloyaux, Philippe Lopez, Cristina Lupu, Gabor Radnoti, Patricia de Rosnay, Iryna Rozum, Freja Vamborg, Sebastien Villaume, and Jean-Noël Thépaut. (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730): 1999-2049. DOI: [10.1002/qj.3803](https://doi.org/10.1002/qj.3803).
+Hans Hersbach, Bill Bell, Paul Berrisford, Shoji Hirahara, András Horányi, Joaquín Muñoz-Sabater, Julien Nicolas, Carole Peubey, Raluca Radu, Dinand Schepers, Adrian Simmons, Cornel Soci, Saleh Abdalla, Xavier Abellan, Gianpaolo Balsamo, Peter Bechtold, Gionata Biavati, Jean Bidlot, Massimo Bonavita, Giovanna De Chiara, Per Dahlgren, Dick Dee, Michail Diamantakis, Rossana Dragani, Johannes Flemming, Richard Forbes, Manuel Fuentes, Alan Geer, Leopold Haimberger, Sean Healy, Robin J.
+Hogan, Elías Hólm, Marta Janisková, Sarah Keeley, Patrick Laloyaux, Philippe Lopez, Cristina Lupu, Gabor Radnoti, Patricia de Rosnay, Iryna Rozum, Freja Vamborg, Sebastien Villaume, and Jean-Noël Thépaut.
+(2020).
+The ERA5 global reanalysis.
+*Quarterly Journal of the Royal Meteorological Society*, 146(730): 1999-2049.
+DOI: [10.1002/qj.3803](https://doi.org/10.1002/qj.3803).
 
-Robert J Hijmans, Serge Savary, Rene Pangga and Jorrel Aunario. *cropsim*. (2009). Simulation modeling of crops and their diseases. R package version 0.2-6.
+Robert J Hijmans, Serge Savary, Rene Pangga and Jorrel Aunario.
+*cropsim*.
+(2009).
+Simulation modeling of crops and their diseases.
+R package version 0.2-6.
 
-Kwang-Hyung Kim, Jaepil Cho, Yong Hwan Lee, and Woo-Seop Lee. (2015). Predicting potential epidemics of rice leaf blast and sheath blight in South Korea. *Agricultural and Forest Meteorology*, 203: 191-207. DOI: [10.1016/j.agrformet.2015.01.011](https://doi.org/10.1016/j.agrformet.2015.01.011)
+Kwang-Hyung Kim, Jaepil Cho, Yong Hwan Lee, and Woo-Seop Lee.
+(2015).
+Predicting potential epidemics of rice leaf blast and sheath blight in South Korea.
+*Agricultural and Forest Meteorology*, 203: 191-207.
+DOI: [10.1016/j.agrformet.2015.01.011](https://doi.org/10.1016/j.agrformet.2015.01.011)
 
-Serge Savary, Andrew Nelson, Laetitia Willocquet, Ireneo Pangga and Jorrel Aunario. (2012). Modeling and mapping potential epidemics of rice diseases globally. *Crop Protection*, Volume 34, Pages 6-17, ISSN 0261-2194 DOI: [10.1016/j.cropro.2011.11.009](https://doi.org/10.1016/j.cropro.2011.11.009).
+Serge Savary, Andrew Nelson, Laetitia Willocquet, Ireneo Pangga and Jorrel Aunario.
+(2012).
+Modeling and mapping potential epidemics of rice diseases globally.
+*Crop Protection*, Volume 34, Pages 6-17, ISSN 0261-2194 DOI: [10.1016/j.cropro.2011.11.009](https://doi.org/10.1016/j.cropro.2011.11.009).
 
-Serge Savary, Stacia Stetkiewicz, François Brun, and Laetitia Willocquet. (2015). Modelling and Mapping Potential Epidemics of Wheat Diseases-Examples on Leaf Rust and Septoria Tritici Blotch Using EPIWHEAT. *European Journal of Plant Pathology* 142, no. 4:771--90. DOI: [10.1007/s10658-015-0650-7](https://doi.org/10.1007/s10658-015-0650-7).
+Serge Savary, Stacia Stetkiewicz, François Brun, and Laetitia Willocquet.
+(2015).
+Modelling and Mapping Potential Epidemics of Wheat Diseases-Examples on Leaf Rust and Septoria Tritici Blotch Using EPIWHEAT.
+*European Journal of Plant Pathology* 142, no.
+4:771--90.
+DOI: [10.1007/s10658-015-0650-7](https://doi.org/10.1007/s10658-015-0650-7).
 
-Adam Sparks. (2018). nasapower: A NASA POWER Global Meteorology, Surface Solar Energy and Climatology Data Client for R. *Journal of Open Source Software*, 3(30), 1035, DOI: [10.21105/joss.01035](https://doi.org/10.21105/joss.01035).
+Adam Sparks.
+(2018).
+nasapower: A NASA POWER Global Meteorology, Surface Solar Energy and Climatology Data Client for R.
+*Journal of Open Source Software*, 3(30), 1035, DOI: [10.21105/joss.01035](https://doi.org/10.21105/joss.01035).
 
-Daniel Wallach, David Makowski, James W Jones, and François Brun. (2018). *Working with dynamic crop models: methods, tools and examples for agriculture and environment*. Academic Press. DOI: [10.1016/C2016-0-01552-8](https://doi.org/10.1016/C2016-0-01552-8).
+Daniel Wallach, David Makowski, James W Jones, and François Brun.
+(2018).
+*Working with dynamic crop models: methods, tools and examples for agriculture and environment*.
+Academic Press.
+DOI: [10.1016/C2016-0-01552-8](https://doi.org/10.1016/C2016-0-01552-8).
 
-Jan C Zadoks. (1971). Systems Analysis and the Dynamics of Epidemics. *Phytopathology* 61:600. DOI: [10.1094/Phyto-61-600](https://doi.org/10.1094/Phyto-61-600).
+Jan C Zadoks.
+(1971).
+Systems Analysis and the Dynamics of Epidemics.
+*Phytopathology* 61:600.
+DOI: [10.1094/Phyto-61-600](https://doi.org/10.1094/Phyto-61-600).
 
-Patrick Zippenfenig. (2023). Open-Meteo.com Weather API. Zenodo. doi: [10.5281/ZENODO.7970649](https://doi.org/10.5281/ZENODO.7970649).
+Patrick Zippenfenig.
+(2023).
+Open-Meteo.com Weather API.
+Zenodo.
+doi: [10.5281/ZENODO.7970649](https://doi.org/10.5281/ZENODO.7970649).

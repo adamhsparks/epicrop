@@ -123,6 +123,12 @@ test_that("leaf_rust snapshot is stable", {
   num <- vapply(snap, is.numeric, logical(1))
   snap[num] <- lapply(snap[num], round, 4)
 
+  # `as.data.frame()` keeps the `AUDPC` attribute; round it too so it
+  # survives JSON serialization roundtrip and snapshot comparison.
+  if (!is.null(attr(snap, "AUDPC"))) {
+    attr(snap, "AUDPC") <- round(attr(snap, "AUDPC"), 4)
+  }
+
   expect_snapshot_value(snap, style = "json2")
 })
 
