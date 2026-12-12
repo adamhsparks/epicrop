@@ -71,7 +71,6 @@ Suggests:
     stats,
     testthat,
     tidyr,
-    vcr (>= 0.6.0),
     withr
 VignetteBuilder: 
     knitr
