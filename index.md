@@ -207,11 +207,12 @@ Lastly, you can visualise the result of the model run.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
+`#> Need help getting started? Try the R Graphics Cookbook: https://r-graphics.org`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`data.table`](https://r-datatable.com)`)`\
-`#> data.table 1.18.6.1 using 5 threads (see ?getDTthreads).  Latest news: r-datatable.com`\
+`#> data.table 1.18.6.1 using 5 threads (see ?getDTthreads).`\
+`#> Latest news: r-datatable.com`\
 `#> `\
 `#> Attaching package: 'data.table'`\
-`#> `\
 `#> The following object is masked from 'package:base':`\
 `#> `\
 `#>     %notin%`\
@@ -268,13 +269,13 @@ API. Zenodo. doi: 10.5281/ZENODO.7970649.
 
 ## Code Coverage
 
-    #> epicrop Coverage: 95.99%
+    #> epicrop Coverage: 95.91%
     #> R/interpolation.R: 80.58%
     #> R/validation.R: 86.96%
     #> R/format_wth.R: 91.94%
     #> R/get_wth.R: 93.66%
-    #> R/seir-core.R: 94.81%
-    #> R/seir.R: 97.06%
+    #> R/seir-core.R: 94.40%
+    #> R/seir.R: 97.01%
     #> R/leaf_wetness.R: 97.35%
     #> R/audpc.R: 97.50%
     #> R/run_epicrop_model.R: 99.07%
