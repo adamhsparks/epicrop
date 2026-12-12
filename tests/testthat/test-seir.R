@@ -503,16 +503,14 @@ test_that("seir maintains mass balance", {
     RRS = 0.01
   )
 
-  # Check mass balance (allowing for numerical precision)
-  for (i in seq_len(nrow(result))) {
-    total <- result$sites[i] +
-      result$latent[i] +
-      result$infectious[i] +
-      result$removed[i] +
-      result$senesced[i]
-    expect_true(is.finite(total))
-    expect_gt(total, 0)
-  }
+  total <- with(result, sites + latent + infectious + removed + senesced)
+  expect_true(all(is.finite(total)))
+  expect_equal(total, 600 + cumsum(result$rgrowth), tolerance = 1e-9)
+  expect_equal(
+    result$diseased,
+    cumsum(result$rateinf + result$rlex),
+    tolerance = 1e-9
+  )
 })
 
 test_that("seir calculates diseased correctly", {
@@ -534,7 +532,7 @@ test_that("seir calculates diseased correctly", {
   )
 
   expected_diseased <- result$latent + result$infectious + result$removed
-  expect_identical(result$diseased, expected_diseased)
+  expect_equal(result$diseased, expected_diseased, tolerance = 1e-9)
 })
 
 test_that("seir calculates intensity correctly", {
@@ -562,7 +560,7 @@ test_that("seir calculates intensity correctly", {
     0
   )
 
-  expect_identical(result$intensity, expected_intensity)
+  expect_equal(result$intensity, expected_intensity, tolerance = 1e-9)
 })
 
 test_that(".calculate_dvs works correctly", {
@@ -696,9 +694,9 @@ test_that("seir duration warning boundary: 49 warns, 50 does not", {
   expect_no_warning(rlang::exec(seir, !!!make_args(50)))
 })
 
-# ---- RRLEX: fast path, table, and function forms ---------------------------
+# ---- RRLEX: disabled, table, and function forms ---------------------------
 
-test_that("seir RRLEX = 0 is identical to RRLEX = NULL (fast path)", {
+test_that("seir RRLEX = 0 is identical to RRLEX = NULL", {
   wth <- wth_formatted
   args <- list(
     wth = wth,
@@ -946,7 +944,7 @@ test_that("seir produces zero growth when RRG is NULL (default)", {
   expect_true(all(result$rgrowth == 0))
 })
 
-test_that("seir senescence reflects disease-removal flow even when RRS is NULL", {
+test_that("seir separates disease removal from physiological senescence when RRS is NULL", {
   wth <- wth_formatted
 
   result <- seir(
@@ -964,11 +962,10 @@ test_that("seir senescence reflects disease-removal flow even when RRS is NULL",
     Sx = 3200
   )
 
-  # RRS = NULL disables *physiological* senescence, but sites that finish
-  # their infectious period (p + i days after infection) still flow into
-  # `rsenesced` via the core loop, so this is not identically zero once
-  # the infectious period has elapsed within the simulation window.
-  expect_true(any(result$rsenesced > 0))
+  expect_true(all(result$rsenesced == 0))
+  expect_true(all(result$senesced == 0))
+  expect_true(any(result$rremoved > 0))
+  expect_equal(result$removed, cumsum(result$rremoved), tolerance = 1e-9)
 })
 
 # ---- missing required arguments --------------------------------------------
@@ -1172,16 +1169,30 @@ test_that("seir sites obey the exact rate equation (no lesion expansion)", {
     RRS = 0.01
   )
 
-  for (t in 2:nrow(result)) {
-    expected_sites <- max(
-      0,
-      result$sites[t - 1] +
-        result$rgrowth[t - 1] -
-        result$rateinf[t - 1] -
-        result$rsenesced[t - 1]
-    )
-    expect_identical(result$sites[t], expected_sites, tolerance = 1e-8)
-  }
+  # States and realised flows are recorded at the end of the same day.
+  expect_equal(
+    diff(c(600, result$sites)),
+    with(result, rgrowth - rateinf - rsenesced),
+    tolerance = 1e-9
+  )
+  expect_equal(
+    diff(c(0, result$latent)),
+    with(result, rateinf - rtransfer),
+    tolerance = 1e-9
+  )
+  expect_equal(
+    diff(c(0, result$infectious)),
+    with(result, rtransfer + rlex - rremoved),
+    tolerance = 1e-9
+  )
+  expect_equal(diff(c(0, result$removed)), result$rremoved, tolerance = 1e-9)
+  expect_equal(diff(c(0, result$senesced)), result$rsenesced, tolerance = 1e-9)
+  expect_equal(
+    with(result, sites + latent + infectious + removed + senesced),
+    600 + cumsum(result$rgrowth),
+    tolerance = 1e-9
+  )
+  expect_true(all(result$rlex == 0))
 })
 
 test_that("seir sites obey the exact rate equation (with lesion expansion)", {
@@ -1205,15 +1216,28 @@ test_that("seir sites obey the exact rate equation (with lesion expansion)", {
     RRLEX = 0.02
   )
 
-  for (t in 2:nrow(result)) {
-    expected_sites <- max(
-      0,
-      result$sites[t - 1] +
-        result$rgrowth[t - 1] -
-        result$rateinf[t - 1] -
-        result$rsenesced[t - 1] -
-        result$rlex[t - 1]
-    )
-    expect_identical(result$sites[t], expected_sites, tolerance = 1e-8)
-  }
+  # States and realised flows are recorded at the end of the same day.
+  expect_equal(
+    diff(c(600, result$sites)),
+    with(result, rgrowth - rateinf - rsenesced - rlex),
+    tolerance = 1e-9
+  )
+  expect_equal(
+    diff(c(0, result$latent)),
+    with(result, rateinf - rtransfer),
+    tolerance = 1e-9
+  )
+  expect_equal(
+    diff(c(0, result$infectious)),
+    with(result, rtransfer + rlex - rremoved),
+    tolerance = 1e-9
+  )
+  expect_equal(diff(c(0, result$removed)), result$rremoved, tolerance = 1e-9)
+  expect_equal(diff(c(0, result$senesced)), result$rsenesced, tolerance = 1e-9)
+  expect_equal(
+    with(result, sites + latent + infectious + removed + senesced),
+    600 + cumsum(result$rgrowth),
+    tolerance = 1e-9
+  )
+  expect_true(any(result$rlex > 0))
 })
