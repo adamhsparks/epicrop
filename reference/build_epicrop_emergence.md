@@ -256,7 +256,6 @@ wth_list <- get_epicrop_weather_list(
   duration = 120L,
   years = years
 )
-#> Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.167425), start_date = month_day,     duration = 120L, years = years): could not find function "get_epicrop_weather_list"
 
 # Run disease model across all emergence dates
 results <- run_epicrop_model(
@@ -265,37 +264,47 @@ results <- run_epicrop_model(
   wth_list = wth_list,
   output = "audpc"
 )
-#> Error: object 'wth_list' not found
 results  # AUDPC for each emergence date
-#> Error: object 'results' not found
+#> Key: <emergence, AUDPC>
+#>           emergence    AUDPC
+#>    <epicrop.emerge>    <num>
+#> 1:       2000-06-30 44.76399
+#> 2:       2000-07-15 50.18458
+#> 3:       2001-06-30 38.58305
+#> 4:       2001-07-15 43.38637
+#> 5:       2002-06-30 50.95970
+#> 6:       2002-07-15 50.00520
 
 # Example 6: Subset and filter emergence dates
 em <- build_epicrop_emergence(2000:2002, c("-06-01", "-07-01"))
 
 # Keep only June plantings
 june_only <- em[month(em) == 6]
-#> Error in month(em): could not find function "month"
 june_only
-#> Error: object 'june_only' not found
+#> [1] "2000-06-01" "2001-06-01" "2002-06-01"
 
 # Keep only 2001 plantings
 y2001 <- em[year(em) == 2001]
-#> Error in year(em): could not find function "year"
 y2001
-#> Error: object 'y2001' not found
+#> [1] "2001-06-01" "2001-07-01"
 
 # Example 7: Error handling
-if (FALSE) { # \dontrun{
+# \donttest{
 # Invalid month (13)
 build_epicrop_emergence(2000, "-13-01")
+#> Error in build_epicrop_emergence(2000, "-13-01"): Invalid `month_day` value(s): "-13-01". Use "MM-DD" or "-MM-DD" (01-12 month, 01-31
+#> day).
 # Error: Invalid month_day value(s): -13-01
 
 # Invalid day (32)
 build_epicrop_emergence(2000, "-02-30")
+#> Error in build_epicrop_emergence(2000, "-02-30"): Failed to construct emergence dates from `years` and `month_day`.
+#> ℹ Check for invalid dates (e.g., Feb 30, month 13)
 # Error: Failed to construct emergence dates
 
 # Typo in format (no dash, two-digit year in string)
 build_epicrop_emergence(2000, "6-1")
+#> Error in build_epicrop_emergence(2000, "6-1"): Invalid `month_day` value(s): "6-1". Use "MM-DD" or "-MM-DD" (01-12 month, 01-31 day).
 # Error: Invalid month_day value(s): 6-1
-} # }
+# }
 ```

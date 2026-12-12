@@ -279,7 +279,6 @@ wth_full <- get_wth(
 
 # Subset to June-July only
 wth_subset <- wth_full[month(YYYYMMDD) %in% 6:7]
-#> Error in month(YYYYMMDD): could not find function "month"
 
 # Re-validate formatting
 wth_check <- format_wth(
@@ -293,11 +292,12 @@ wth_check <- format_wth(
   lat = "LAT",
   lon = "LON"
 )
-#> Error: object 'wth_subset' not found
+#> Warning: `wth` is already an <epicrop.wth> object.
+#> ℹ No formatting is necessary; returning as-is.
 
 # Example 5: Error handling - demonstrating validation
 # This will fail (missing column)
-if (FALSE) { # \dontrun{
+# \donttest{
 bad_wth <- data.frame(
   date = seq(as.Date("2000-06-30"), as.Date("2000-07-05"), by = "day"),
   temp = c(25, 26, 24, 25, 27, 26),
@@ -312,11 +312,13 @@ format_wth(
   rhum = "rhum",
   rain = "rain"  # This column doesn't exist
 )
+#> Error in format_wth(wth = bad_wth, date = "date", temp = "temp", rhum = "rhum",     rain = "rain"): The following columns are not in `wth`:
+#> ✖ "rain"
 # Error: The following columns are not in wth: rain
-} # }
+# }
 
 # This will fail (duplicate dates)
-if (FALSE) { # \dontrun{
+# \donttest{
 dup_wth <- data.frame(
   date = c(as.Date("2000-06-30"),
            as.Date("2000-06-30"),
@@ -333,11 +335,15 @@ format_wth(
   rhum = "rhum",
   rain = "rain"
 )
+#> Error in format_wth(wth = dup_wth, date = "date", temp = "temp", rhum = "rhum",     rain = "rain"): Weather data contains duplicate dates
+#> ✖ Found 1 duplicate date
+#> ℹ First duplicate: 2000-06-30
+#> ℹ Each date must appear exactly once for daily observations
 # Error: Weather data contains duplicate dates
-} # }
+# }
 
 # This will fail (gaps in dates)
-if (FALSE) { # \dontrun{
+# \donttest{
 gap_wth <- data.frame(
   date = c(
     as.Date("2000-06-30"),
@@ -356,6 +362,10 @@ format_wth(
   rhum = "rhum",
   rain = "rain"
 )
+#> Error in format_wth(wth = gap_wth, date = "date", temp = "temp", rhum = "rhum",     rain = "rain"): Weather data is not on a daily time-step or has gaps
+#> ✖ Found 1 gap in date sequence
+#> ℹ First gap: 2 days between 2000-07-01 and 2000-07-03
+#> ℹ Weather data must be continuous daily observations
 # Error: Weather data is not on a daily time-step or has gaps
-} # }
+# }
 ```

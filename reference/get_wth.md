@@ -198,7 +198,30 @@ wth <- get_wth(
 bb_sim <- bacterial_blight(wth, emergence = "2000-07-01")
 #> Error in .window_weather(wth = wth, emergence = emergence, duration = duration): Insufficient weather data to run 120 days after emergence
 head(bb_sim)
-#> Error: object 'bb_sim' not found
+#>    source simday      dates    sites latent infectious removed senesced rateinf
+#>    <char>  <int>     <IDat>    <num>  <num>      <num>   <num>    <num>   <num>
+#> 1:  power      1 2000-07-01 108.6875      0          0       0 1.000000       0
+#> 2:  power      2 2000-07-02 118.1002      0          0       0 2.086875       0
+#> 3:  power      3 2000-07-03 128.2934      0          0       0 3.267877       0
+#> 4:  power      4 2000-07-04 139.3254      0          0       0 4.550811       0
+#> 5:  power      5 2000-07-05 151.2581      0          0       0 5.944065       0
+#> 6:  power      6 2000-07-06 164.1564      0          0       0 7.456646       0
+#>     rlex rtransfer rremoved  rgrowth rsenesced diseased intensity     lat
+#>    <num>     <num>    <num>    <num>     <num>    <num>     <num>   <num>
+#> 1:     0         0        0  9.68750  1.000000        0         0 14.6774
+#> 2:     0         0        0 10.49959  1.086875        0         0 14.6774
+#> 3:     0         0        0 11.37416  1.181002        0         0 14.6774
+#> 4:     0         0        0 12.31499  1.282934        0         0 14.6774
+#> 5:     0         0        0 13.32593  1.393254        0         0 14.6774
+#> 6:     0         0        0 14.41084  1.512581        0         0 14.6774
+#>         lon
+#>       <num>
+#> 1: 121.2556
+#> 2: 121.2556
+#> 3: 121.2556
+#> 4: 121.2556
+#> 5: 121.2556
+#> 6: 121.2556
 plot(
   bb_sim$simday,
   bb_sim$intensity,
@@ -206,7 +229,7 @@ plot(
   xlab = "Days After Emergence",
   ylab = "Disease Intensity"
 )
-#> Error: object 'bb_sim' not found
+
 
 # Example 5: Multiple locations - compare disease risk
 locations <- data.frame(
@@ -290,13 +313,14 @@ legend(
 
 
 # Example 7: Error handling
-if (FALSE) { # \dontrun{
+# \donttest{
 # This will fail (invalid coordinates)
 get_wth(
 lonlat = c(200, 95),  # Out of range
 dates = "2000-06-30",
 duration = 120
 )
+#> Error in .check_coord(lon, "Longitude", -180, 180): Longitude must be in [-180, 180], got 200.
 # Error: Longitude must be in [-180, 180], got 200
 
 # This will fail (invalid date format)
@@ -305,6 +329,8 @@ lonlat = c(121.255669, 14.167425),
 dates = "30-06-2000",  # Wrong format
 duration = 120
 )
+#> Error in nasapower::get_power(community = "AG", pars = c("T2M", "T2M_MIN",     "T2M_MAX", "RH2M", "PRECTOTCORR"), temporal_api = "DAILY",     lonlat = c(lon, lat), dates = format(c(start, end), "%Y-%m-%d")): ℹ `dates` = 30-06-20 is an invalid value.
+#> ✖ 1981-01-01 is the earliest available data from POWER.
 # Error: dates[1] must be an ISO date ('YYYY-MM-DD')
 
 # This will fail (missing date specification)
@@ -312,8 +338,9 @@ get_wth(
 lonlat = c(121.255669, 14.167425),
 dates = "2000-06-30"  # No end date or duration
 )
+#> Error in .resolve_end_date(dates, start, duration): Provide `dates` as c(start, end) or supply `duration`.
 # Error: Provide dates as c(start, end) or supply duration
-} # }
+# }
 
 # Example 8: ERA5 data
 # Get ERA5 data in the same format as POWER
@@ -325,12 +352,12 @@ wth_era5 <- get_wth(
 )
 head(wth_era5)
 #> Key: <YYYYMMDD>
-#>      YYYYMMDD   DOY     TEMP  TMIN  TMAX     RHUM  RAIN   LAT   LON
-#>        <IDat> <int>    <num> <num> <num>    <num> <num> <num> <num>
-#> 1: 2000-06-30   182 26.83750  24.6  30.1 90.15715     0  14.1 121.3
-#> 2: 2000-07-01   183 26.56250  24.9  29.8 88.68720     0  14.1 121.3
-#> 3: 2000-07-02   184 26.30000  24.7  29.3 90.96565     0  14.1 121.3
-#> 4: 2000-07-03   185 26.29167  24.9  29.0 90.70723     0  14.1 121.3
-#> 5: 2000-07-04   186 25.69583  25.1  26.7 93.06900     0  14.1 121.3
-#> 6: 2000-07-05   187 26.28333  25.5  28.7 90.84751     0  14.1 121.3
+#>      YYYYMMDD   DOY     TEMP  TMIN  TMAX     RHUM  RAIN   LAT    LON
+#>        <IDat> <int>    <num> <num> <num>    <num> <num> <num>  <num>
+#> 1: 2000-06-30   182 26.82917  24.9  30.0 89.37500  10.2 14.25 121.25
+#> 2: 2000-07-01   183 27.02083  25.3  30.2 87.00000  42.4 14.25 121.25
+#> 3: 2000-07-02   184 26.65000  24.1  29.5 89.62500  26.2 14.25 121.25
+#> 4: 2000-07-03   185 26.23333  25.4  27.7 89.00000  25.7 14.25 121.25
+#> 5: 2000-07-04   186 25.72083  25.0  26.4 92.37500  42.9 14.25 121.25
+#> 6: 2000-07-05   187 26.34167  25.5  27.5 90.95833  31.9 14.25 121.25
 ```

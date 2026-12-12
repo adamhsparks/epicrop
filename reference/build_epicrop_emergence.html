@@ -22,7 +22,7 @@ batch modelling functions."><meta property="og:image" content="https://adamhspar
 
     <a class="navbar-brand me-2" href="../index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -247,7 +247,6 @@ output.</p>
 <span class="r-in"><span>  duration <span class="op">=</span> <span class="fl">120L</span>,</span></span>
 <span class="r-in"><span>  years <span class="op">=</span> <span class="va">years</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.167425), start_date = month_day,     duration = 120L, years = years):</span> could not find function "get_epicrop_weather_list"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Run disease model across all emergence dates</span></span></span>
 <span class="r-in"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="run_epicrop_model.html">run_epicrop_model</a></span><span class="op">(</span></span></span>
@@ -256,39 +255,49 @@ output.</p>
 <span class="r-in"><span>  wth_list <span class="op">=</span> <span class="va">wth_list</span>,</span></span>
 <span class="r-in"><span>  output <span class="op">=</span> <span class="st">"audpc"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'wth_list' not found</span>
 <span class="r-in"><span><span class="va">results</span>  <span class="co"># AUDPC for each emergence date</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'results' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;emergence, AUDPC&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           emergence    AUDPC</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    &lt;epicrop.emerge&gt;    &lt;num&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1:       2000-06-30 44.76399</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2:       2000-07-15 50.18458</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3:       2001-06-30 38.58305</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4:       2001-07-15 43.38637</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5:       2002-06-30 50.95970</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6:       2002-07-15 50.00520</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 6: Subset and filter emergence dates</span></span></span>
 <span class="r-in"><span><span class="va">em</span> <span class="op">&lt;-</span> <span class="fu">build_epicrop_emergence</span><span class="op">(</span><span class="fl">2000</span><span class="op">:</span><span class="fl">2002</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"-06-01"</span>, <span class="st">"-07-01"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Keep only June plantings</span></span></span>
 <span class="r-in"><span><span class="va">june_only</span> <span class="op">&lt;-</span> <span class="va">em</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/IDateTime.html" class="external-link">month</a></span><span class="op">(</span><span class="va">em</span><span class="op">)</span> <span class="op">==</span> <span class="fl">6</span><span class="op">]</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in month(em):</span> could not find function "month"</span>
 <span class="r-in"><span><span class="va">june_only</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'june_only' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2000-06-01" "2001-06-01" "2002-06-01"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Keep only 2001 plantings</span></span></span>
 <span class="r-in"><span><span class="va">y2001</span> <span class="op">&lt;-</span> <span class="va">em</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/pkg/data.table/man/IDateTime.html" class="external-link">year</a></span><span class="op">(</span><span class="va">em</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2001</span><span class="op">]</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in year(em):</span> could not find function "year"</span>
 <span class="r-in"><span><span class="va">y2001</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'y2001' not found</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2001-06-01" "2001-07-01"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 7: Error handling</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
+<span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># Invalid month (13)</span></span></span>
 <span class="r-in"><span><span class="fu">build_epicrop_emergence</span><span class="op">(</span><span class="fl">2000</span>, <span class="st">"-13-01"</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in build_epicrop_emergence(2000, "-13-01"):</span> Invalid `month_day` value(s): <span style="color: #0000BB;">"-13-01"</span>. Use "MM-DD" or "-MM-DD" (01-12 month, 01-31</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> day).</span>
 <span class="r-in"><span><span class="co"># Error: Invalid month_day value(s): -13-01</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Invalid day (32)</span></span></span>
 <span class="r-in"><span><span class="fu">build_epicrop_emergence</span><span class="op">(</span><span class="fl">2000</span>, <span class="st">"-02-30"</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in build_epicrop_emergence(2000, "-02-30"):</span> Failed to construct emergence dates from `years` and `month_day`.</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Check for invalid dates (e.g., Feb 30, month 13)</span>
 <span class="r-in"><span><span class="co"># Error: Failed to construct emergence dates</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Typo in format (no dash, two-digit year in string)</span></span></span>
 <span class="r-in"><span><span class="fu">build_epicrop_emergence</span><span class="op">(</span><span class="fl">2000</span>, <span class="st">"6-1"</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in build_epicrop_emergence(2000, "6-1"):</span> Invalid `month_day` value(s): <span style="color: #0000BB;">"6-1"</span>. Use "MM-DD" or "-MM-DD" (01-12 month, 01-31 day).</span>
 <span class="r-in"><span><span class="co"># Error: Invalid month_day value(s): 6-1</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

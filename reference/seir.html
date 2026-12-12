@@ -22,7 +22,7 @@ calculations."><meta property="og:image" content="https://adamhsparks.codeberg.p
 
     <a class="navbar-brand me-2" href="../index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,9 +106,9 @@ calculations.</p>
 
 
 <dt id="arg-onset">onset<a class="anchor" aria-label="anchor" href="#arg-onset"></a></dt>
-<dd><p>Days until disease onset <strong>after emergence date</strong> (1-indexed
+<dd><p>Simulation day of primary inoculation (1-indexed
 integer). Value of 1 means disease begins on emergence day. When comparing
-with legacy SEIR(), use <code>legacy_onset = onset - 1</code>.</p></dd>
+with the supplied 2009 legacy SEIR(), the same onset value aligns calendar dates.</p></dd>
 
 
 <dt id="arg-duration">duration<a class="anchor" aria-label="anchor" href="#arg-duration"></a></dt>
@@ -123,7 +123,7 @@ H at emergence. Typically 1000 or proportional to plant canopy size.</p></dd>
 
 
 <dt id="arg-i-">I0<a class="anchor" aria-label="anchor" href="#arg-i-"></a></dt>
-<dd><p>Initial infective sites (integer). Inoculum at <code>onset</code> day.
+<dd><p>Requested primary infections (integer) at <code>onset</code>, limited by healthy tissue.
 Becomes infectious after <code>p</code> days.</p></dd>
 
 
@@ -154,6 +154,7 @@ reflect cultivar resistance (see Kim <em>et al.</em> 2015 for details).</p></dd>
 <dd><p>Latent period duration (days). Can be:</p><ul><li><p>Integer: constant duration across growing season</p></li>
 <li><p>Numeric vector: interpolated against age values</p></li>
 <li><p>Function: <code>f(TEMP)</code> to calculate latent days based on daily temperature
+Periods must be finite and at least one day. Variable periods accumulate daily development at rate <code>1/p</code>.
 Table 1 in Savary <em>et al.</em> (2012).</p></li>
 </ul></dd>
 
@@ -313,12 +314,12 @@ pathosystems as well.</p>
 <li><p><strong>Infectious sites (I)</strong>: Can transmit infection (duration = <code>i</code> days)</p></li>
 <li><p><strong>Removed sites (R)</strong>: Diseased but no longer infectious</p></li>
 <li><p><strong>Senesced sites (S)</strong>: Physiologically dead</p></li>
-</ul><p>Daily transitions are driven by:</p><ul><li><p>Infection rate: \(R_c \times I \times \left(1 - \frac{D}{S_x}\right)^a\)
+</ul><p>Daily transitions are driven by:</p><ul><li><p>Infection rate: \(R_c \times I \times \left(1 - \frac{D}{H+D}\right)^a\)
 (corrected for crowding &amp; aggregation)</p></li>
 <li><p>Latency progression: E→I after <code>p</code> days</p></li>
 <li><p>Recovery: I→R after <code>i</code> days</p></li>
 <li><p>Growth: H increases based on <code>RRG</code> (if room available)</p></li>
-<li><p>Senescence: H and R decrease based on <code>RRS</code></p></li>
+<li><p>Senescence: H transfers to S based on <code>RRS</code></p></li>
 <li><p>Lesion expansion (optional): H→I directly via <code>RRLEX</code></p></li>
 </ul></div>
     <div class="section level2">
@@ -329,11 +330,15 @@ pathosystems as well.</p>
 <p>At any day, the constraint is:
 $$
   \text{sites}_t + \text{latent}_t + \text{infectious}_t + \text{removed}_t + \text{senesced}_t
-  = H_0 + \text{growth}_t - \text{senescence}_t
+  = H_0 + \text{growth}_t
 $$
-Accumulated growth is <code>sum(rgrowth)</code> and accumulated senescence is
-<code>sum(rsenesced)</code>. Small numerical deviations may occur due to floating-point
-arithmetic.</p>
+Cumulative growth through day t is <code>cumsum(rgrowth)[t]</code>. Small numerical
+deviations may occur due to floating-point arithmetic.
+States and flows are end-of-day values. Existing cohorts mature first;
+new infections and lesion expansion enter at the end of the day.
+Infection, expansion and physiological senescence compete proportionally
+for opening healthy sites when demand exceeds supply. Growth is nonnegative
+and limited by remaining capacity; new growth is available the next day.</p>
     </div>
     <div class="section level2">
     <h2 id="a-aggregation-details"><em>a</em> – Aggregation Details<a class="anchor" aria-label="anchor" href="#a-aggregation-details"></a></h2>
@@ -341,8 +346,8 @@ arithmetic.</p>
 
 
 <p>The infection rate is computed as:
-$$\text{new infections} = I \times R_c \times \left(1 - \frac{D}{S_x}\right)^a$$
-where <code>D</code> = diseased sites, <code>Sx</code> = carrying capacity, and <code>a</code> is the
+$$\text{new infections} = I \times R_c \times \left(1 - \frac{D}{H+D}\right)^a$$
+where <code>D</code> = diseased sites, <code>H</code> = healthy sites, and <code>a</code> is the
 aggregation coefficient:</p><ul><li><p><strong>a = 1</strong> (random, binomial): Assumes pathogen can access all healthy sites
 equally. Maximum infection rate per unit of disease.</p></li>
 <li><p><strong>a &gt; 1</strong> (aggregated, negative binomial): Pathogen cannot access all
@@ -377,11 +382,10 @@ to be included. By default, <code><a href="get_wth.html">get_wth()</a></code> an
 
 
 <p>When <code>RRLEX &gt; 0</code>, the model adds a direct pathway H→I, bypassing latency:
-$$\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{S_x}\right)$$</p>
-<p>Lesion expansion is computed in a two-stage update to avoid circular
-dependency: (1) compute pre-expansion infectious sites, (2) compute rlex,
-(3) finalise infectious count. This ensures that <em>Rc</em>-driven infections and
-lesion expansion are properly sequenced.</p>
+$$\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{H+D}\right)$$</p>
+<p>Infection and expansion use infectious sites after maturation and removal,
+but before new expansion. Newly expanded sites cannot transmit until the
+following daily step. Expansion is deducted from healthy sites immediately.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -476,7 +480,7 @@ Kim.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5:         0        0       0         0        0         0 14.16742 121.2557</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6:         0        0       0         0        0         0 14.16742 121.2557</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">res</span>, <span class="st">"AUDPC"</span><span class="op">)</span>  <span class="co"># area under disease progress curve</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.02033845</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.01593514</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example with lesion expansion (H→I bypass)</span></span></span>
 <span class="r-in"><span><span class="va">res_lex</span> <span class="op">&lt;-</span> <span class="fu">seir</span><span class="op">(</span></span></span>

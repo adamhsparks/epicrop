@@ -25,18 +25,26 @@ published in Savary *et al.* (2015) that was used to model potential
 epidemics of two wheat diseases, leaf rust and Septoria tritici blotch,
 is also included in this package.
 
-The modern core of
+Both the modern
 [`seir()`](https://adamhsparks.codeberg.page/epicrop/reference/seir.md)
-in {epicrop} uses a different numerical integration approach than the
-legacy `SEIR()` in {cropsim}. While both implement the canonical SEIR
-formula (diseased = latent + infectious + removed), the modern version
-uses cumulative delay windows instead of forward Euler integration. This
-results in different dynamics and typically lower AUDPC values.
-Additionally, the modern
-[`seir()`](https://adamhsparks.codeberg.page/epicrop/reference/seir.md)
-is 1-indexed (standard R convention) while the legacy `SEIR()` is
-0-indexed (as in the original EPIRICE publication by Savary *et al.*
-2012).
+implementation in {epicrop} and the legacy `SEIR()` implementation in
+{cropsim} use a discrete-time SEIR framework with delayed transitions
+between latent, infectious and removed compartments. The legacy
+implementation calculates compartment sizes by summing historical
+infection and transfer rates over sliding windows, whereas the modern
+implementation uses differences between cumulative sums to calculate
+these quantities more efficiently. Although these computational
+approaches are mathematically equivalent when window boundaries are
+identical, differences in window indexing, transition timing,
+initialisation and weather-data handling can result in different
+epidemic trajectories and area under the disease progress curve (AUDPC)
+values.
+
+The modern implementation also aligns the first simulation day with the
+emergence date, whereas the original implementation begins on the day
+preceding emergence. Care must therefore be taken to align calendar
+dates, crop age, environmental inputs and disease onset when comparing
+simulations between implementations.
 
 Scripts are available in `inst` that benchmark and validate this version
 against the original EPIRICE. As the original EPIWHEAT code is not
@@ -140,41 +148,67 @@ transplanted rice.
 \
 `bb_sim`\
 `#> $power`\
-`#>      simday      dates    sites latent infectious  removed    senesced rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity     lat      lon`\
-`#>       <int>     <IDat>    <num>  <num>      <num>    <num>       <num>   <num> <num>     <num>    <num>    <num>     <num>    <num>     <num>   <num>    <num>`\
-`#>   1:      1 2000-07-01 100.0000      0     0.0000    0.000    1.000000       0     0         0  0.00000  9.68750  1.000000    0.000         0 14.6774 121.2556`\
-`#>   2:      2 2000-07-02 108.6875      0     0.0000    0.000    2.086875       0     0         0  0.00000 10.49959  1.086875    0.000         0 14.6774 121.2556`\
-`#>   3:      3 2000-07-03 118.1002      0     0.0000    0.000    3.267877       0     0         0  0.00000 11.37416  1.181002    0.000         0 14.6774 121.2556`\
-`#>   4:      4 2000-07-04 128.2934      0     0.0000    0.000    4.550811       0     0         0  0.00000 12.31499  1.282934    0.000         0 14.6774 121.2556`\
-`#>   5:      5 2000-07-05 139.3254      0     0.0000    0.000    5.944065       0     0         0  0.00000 13.32593  1.393254    0.000         0 14.6774 121.2556`\
-`#>  ---                                                                                                                                                          `\
-`#> 116:    116 2000-10-24   0.0000      0   396.0528 1404.565 2665.037553       0     0         0 43.67864  0.00000 39.691810 1800.618         1 14.6774 121.2556`\
-`#> 117:    117 2000-10-25   0.0000      0   356.3610 1444.257 2712.120592       0     0         0 39.69181  0.00000 47.083039 1800.618         1 14.6774 121.2556`\
-`#> 118:    118 2000-10-26   0.0000      0   309.2779 1491.340 2755.012575       0     0         0 47.08304  0.00000 42.891982 1800.618         1 14.6774 121.2556`\
-`#> 119:    119 2000-10-27   0.0000      0   266.3860 1534.232 2791.854071       0     0         0 42.89198  0.00000 36.841497 1800.618         1 14.6774 121.2556`\
-`#> 120:    120 2000-10-28   0.0000      0   229.5445 1571.073 2824.358958       0     0         0 36.84150  0.00000 32.504887 1800.618         1 14.6774 121.2556`\
+`#>      simday      dates    sites   latent infectious  removed    senesced  rateinf  rlex`\
+`#>       <int>     <IDat>    <num>    <num>      <num>    <num>       <num>    <num> <num>`\
+`#>   1:      1 2000-07-01 108.6875 0.000000     0.0000    0.000    1.000000 0.000000     0`\
+`#>   2:      2 2000-07-02 118.1002 0.000000     0.0000    0.000    2.086875 0.000000     0`\
+`#>   3:      3 2000-07-03 128.2934 0.000000     0.0000    0.000    3.267877 0.000000     0`\
+`#>   4:      4 2000-07-04 139.3254 0.000000     0.0000    0.000    4.550811 0.000000     0`\
+`#>   5:      5 2000-07-05 151.2581 0.000000     0.0000    0.000    5.944065 0.000000     0`\
+`#>  ---                                                                                   `\
+`#> 116:    116 2000-10-24 886.2470 8.445607   392.0251 1556.606 1351.701645 0.000000     0`\
+`#> 117:    117 2000-10-25 884.6720 6.475471   357.0856 1596.106 1360.564116 2.590846     0`\
+`#> 118:    118 2000-10-26 883.1872 5.061510   323.6760 1633.401 1369.410835 2.470663     0`\
+`#> 119:    119 2000-10-27 882.0388 7.166880   291.3008 1665.776 1378.242707 2.105370     0`\
+`#> 120:    120 2000-10-28 881.0205 9.114530   258.9240 1698.153 1387.063095 1.947650     0`\
+`#>      rtransfer rremoved   rgrowth rsenesced diseased intensity     lat      lon`\
+`#>          <num>    <num>     <num>     <num>    <num>     <num>   <num>    <num>`\
+`#>   1:  0.000000  0.00000  9.687500  1.000000    0.000 0.0000000 14.6774 121.2556`\
+`#>   2:  0.000000  0.00000 10.499595  1.086875    0.000 0.0000000 14.6774 121.2556`\
+`#>   3:  0.000000  0.00000 11.374158  1.181002    0.000 0.0000000 14.6774 121.2556`\
+`#>   4:  0.000000  0.00000 12.314988  1.282934    0.000 0.0000000 14.6774 121.2556`\
+`#>   5:  0.000000  0.00000 13.325931  1.393254    0.000 0.0000000 14.6774 121.2556`\
+`#>  ---                                                                           `\
+`#> 116:  4.368365 43.32978  9.895462  8.852036 1957.077 0.3112343 14.6774 121.2556`\
+`#> 117:  4.560982 39.50046  9.878229  8.862470 1959.668 0.2912606 14.6774 121.2556`\
+`#> 118:  3.884625 37.29427  9.832591  8.846720 1962.138 0.2712524 14.6774 121.2556`\
+`#> 119:  0.000000 32.37513  9.788879  8.831872 1964.244 0.2528302 14.6774 121.2556`\
+`#> 120:  0.000000 32.37680  9.749772  8.820388 1966.191 0.2332679 14.6774 121.2556`\
 `#> `\
 `#> $era5`\
-`#>      simday      dates    sites latent infectious  removed    senesced rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity   lat    lon`\
-`#>       <int>     <IDat>    <num>  <num>      <num>    <num>       <num>   <num> <num>     <num>    <num>    <num>     <num>    <num>     <num> <num>  <num>`\
-`#>   1:      1 2000-07-01 100.0000      0    0.00000    0.000    1.000000       0     0         0  0.00000  9.68750  1.000000     0.00         0 14.75 121.25`\
-`#>   2:      2 2000-07-02 108.6875      0    0.00000    0.000    2.086875       0     0         0  0.00000 10.49959  1.086875     0.00         0 14.75 121.25`\
-`#>   3:      3 2000-07-03 118.1002      0    0.00000    0.000    3.267877       0     0         0  0.00000 11.37416  1.181002     0.00         0 14.75 121.25`\
-`#>   4:      4 2000-07-04 128.2934      0    0.00000    0.000    4.550811       0     0         0  0.00000 12.31499  1.282934     0.00         0 14.75 121.25`\
-`#>   5:      5 2000-07-05 139.3254      0    0.00000    0.000    5.944065       0     0         0  0.00000 13.32593  1.393254     0.00         0 14.75 121.25`\
-`#>  ---                                                                                                                                                      `\
-`#> 116:    116 2000-10-24   0.0000      0   95.67886 1642.141 2664.640605       0     0         0 20.45989  0.00000 18.587944  1737.82         1 14.75 121.25`\
-`#> 117:    117 2000-10-25   0.0000      0   77.09091 1660.729 2664.640605       0     0         0 18.58794  0.00000  0.000000  1737.82         1 14.75 121.25`\
-`#> 118:    118 2000-10-26   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25`\
-`#> 119:    119 2000-10-27   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25`\
-`#> 120:    120 2000-10-28   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25`
+`#>      simday      dates    sites                  latent infectious  removed    senesced`\
+`#>       <int>     <IDat>    <num>                   <num>      <num>    <num>       <num>`\
+`#>   1:      1 2000-07-01 108.6875  0.00000000000000000000     0.0000    0.000    1.000000`\
+`#>   2:      2 2000-07-02 118.1002  0.00000000000000000000     0.0000    0.000    2.086875`\
+`#>   3:      3 2000-07-03 128.2934  0.00000000000000000000     0.0000    0.000    3.267877`\
+`#>   4:      4 2000-07-04 139.3254  0.00000000000000000000     0.0000    0.000    4.550811`\
+`#>   5:      5 2000-07-05 151.2581  0.00000000000000000000     0.0000    0.000    5.944065`\
+`#>  ---                                                                                   `\
+`#> 116:    116 2000-10-24 938.4046  1.73399424778557564863   155.2769 1725.467 1206.904062`\
+`#> 117:    117 2000-10-25 940.1382 -0.00000000000007394085   157.0109 1725.467 1216.288108`\
+`#> 118:    118 2000-10-26 940.3926  1.43149176130200794788   157.0109 1725.467 1225.689491`\
+`#> 119:    119 2000-10-27 942.0294  1.43149176130200794788   157.0109 1725.467 1235.093417`\
+`#> 120:    120 2000-10-28 942.3494  2.70296467477507462718   135.4198 1747.058 1244.513711`\
+`#>       rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity   lat    lon`\
+`#>         <num> <num>     <num>    <num>    <num>     <num>    <num>     <num> <num>  <num>`\
+`#>   1: 0.000000     0  0.000000   0.0000  9.68750  1.000000    0.000 0.0000000 14.75 121.25`\
+`#>   2: 0.000000     0  0.000000   0.0000 10.49959  1.086875    0.000 0.0000000 14.75 121.25`\
+`#>   3: 0.000000     0  0.000000   0.0000 11.37416  1.181002    0.000 0.0000000 14.75 121.25`\
+`#>   4: 0.000000     0  0.000000   0.0000 12.31499  1.282934    0.000 0.0000000 14.75 121.25`\
+`#>   5: 0.000000     0  0.000000   0.0000 13.32593  1.393254    0.000 0.0000000 14.75 121.25`\
+`#>  ---                                                                                     `\
+`#> 116: 0.000000     0  2.048432   0.0000 11.14873  9.366221 1882.478 0.1433345 14.75 121.25`\
+`#> 117: 0.000000     0  1.733994   0.0000 11.11767  9.384046 1882.478 0.1431080 14.75 121.25`\
+`#> 118: 1.431492     0  0.000000   0.0000 11.08728  9.401382 1883.910 0.1441912 14.75 121.25`\
+`#> 119: 0.000000     0  0.000000   0.0000 11.04073  9.403926 1883.910 0.1439767 14.75 121.25`\
+`#> 120: 1.271473     0  0.000000  21.5911 11.01177  9.420294 1885.181 0.1278355 14.75 121.25`
 
 Lastly, you can visualise the result of the model run.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`data.table`](https://r-datatable.com)`)`\
-`#> data.table 1.18.6.1 using 7 threads (see ?getDTthreads).  Latest news: r-datatable.com`\
+`#> data.table 1.18.6.1 using 5 threads (see ?getDTthreads).  Latest news: r-datatable.com`\
 `#> `\
 `#> Attaching package: 'data.table'`\
 `#> `\
@@ -208,7 +242,7 @@ Project funded through the NASA Earth Science Directorate Applied
 Science Program, and from the Copernicus Climate Change Service (C3S):
 ERA5 hourly data on single levels from 1940 to present, Climate Data
 Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo
-(Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather
+(Accessed on 2026-12-12). Zippenfenig, P. (2023) Open-Meteo.com Weather
 API. Zenodo. doi:
 10.5281/ZENODO.7970649.](reference/figures/README-plot-1.png)
 
@@ -219,7 +253,7 @@ Project funded through the NASA Earth Science Directorate Applied
 Science Program, and from the Copernicus Climate Change Service (C3S):
 ERA5 hourly data on single levels from 1940 to present, Climate Data
 Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo
-(Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather
+(Accessed on 2026-12-12). Zippenfenig, P. (2023) Open-Meteo.com Weather
 API. Zenodo. doi: 10.5281/ZENODO.7970649.
 
 # Meta
@@ -234,15 +268,16 @@ API. Zenodo. doi: 10.5281/ZENODO.7970649.
 
 ## Code Coverage
 
-    #> epicrop Coverage: 96.72%
-    #> R/interpolation.R: 80.34%
-    #> R/validation.R: 84.62%
-    #> R/format_wth.R: 91.18%
-    #> R/get_wth.R: 94.12%
-    #> R/leaf_wetness.R: 97.54%
-    #> R/audpc.R: 97.83%
-    #> R/run_epicrop_model.R: 99.26%
-    #> R/seir.R: 99.32%
+    #> epicrop Coverage: 95.99%
+    #> R/interpolation.R: 80.58%
+    #> R/validation.R: 86.96%
+    #> R/format_wth.R: 91.94%
+    #> R/get_wth.R: 93.66%
+    #> R/seir-core.R: 94.81%
+    #> R/seir.R: 97.06%
+    #> R/leaf_wetness.R: 97.35%
+    #> R/audpc.R: 97.50%
+    #> R/run_epicrop_model.R: 99.07%
     #> R/build_epicrop_emergence.R: 100.00%
     #> R/disease_models.R: 100.00%
     #> R/epi_get_params.R: 100.00%
@@ -250,7 +285,7 @@ API. Zenodo. doi: 10.5281/ZENODO.7970649.
 
 ## Code of Conduct
 
-Please note that the epicrop project is released with a [Contributor
+Please note that the {epicrop} project is released with a [Contributor
 Code of
 Conduct](https://codeberg.org/adamhsparks/epicrop/src/branch/main/CODE_OF_CONDUCT.md).
 By contributing to this project, you agree to abide by its terms.
@@ -266,6 +301,9 @@ By contributing to this project, you agree to abide by its terms.
   *et al.* 2018) to accompany, “Working with dynamic crop models:
   methods, tools and examples for agriculture and environment” (Wallach
   *et al.* 2018).
+
+- The modified version used by Kim *et al.* (2015) is available from
+  Figshare, <https://doi.org/10.6084/m9.figshare.1515055>.
 
 # References
 

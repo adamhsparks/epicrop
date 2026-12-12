@@ -40,12 +40,12 @@ Sparks A, Hijmans R, Savary S, Pangga I, Aunario J (????). *epicrop:
 Simulation Modelling of Crop Diseases Using a
 Susceptible-Exposed-Infectious-Removed (SEIR) Model*.
 [doi:10.5281/zenodo.5070395](https://doi.org/10.5281/zenodo.5070395). R
-package version 1.0.1, <https://codeberg.org/adamhsparks/epicrop>.
+package version 1.0.0, <https://codeberg.org/adamhsparks/epicrop>.
 
 @Manual{,\
   title = {{epicrop}: Simulation Modelling of Crop Diseases Using a Susceptible-Exposed-Infectious-Removed (SEIR) Model},\
   author = {Adam H. Sparks and Robert Hijmans and Serge Savary and Ireno Pangga and Jorel Aunario},\
-  note = {R package version 1.0.1},\
+  note = {R package version 1.0.0},\
   url = {https://codeberg.org/adamhsparks/epicrop},\
   doi = {10.5281/zenodo.5070395},\
 }

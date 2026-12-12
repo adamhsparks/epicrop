@@ -22,7 +22,7 @@ Returns a compact summary table suitable for analysis, mapping, or reporting."><
 
     <a class="navbar-brand me-2" href="../index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -124,7 +124,7 @@ The table is keyed on <code>emergence</code> for efficient sorting and joining.<
 <span class="r-out co"><span class="r-pr">#&gt;</span> Key: &lt;emergence&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        lat      lon    AUDPC  emergence</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>      &lt;num&gt;    &lt;num&gt;    &lt;num&gt;     &lt;char&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 14.6774 121.2556 37.74063 2000-06-30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1: 14.6774 121.2556 28.05201 2000-06-30</span>
 <span class="r-in"><span><span class="co"># Output includes lat, lon, AUDPC, emergence</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 2: Batch summarise multiple emergence dates</span></span></span>
@@ -168,15 +168,15 @@ The table is keyed on <code>emergence</code> for efficient sorting and joining.<
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">results</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   location  emergence    AUDPC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     IRRI 2000-06-30 40.75393</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   Manila 2000-06-30 40.75393</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     IRRI 2000-07-15 37.65884</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4   Manila 2000-07-15 37.65884</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     IRRI 2000-06-30 46.47941</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   Manila 2000-06-30 46.47941</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     IRRI 2000-07-15 49.56978</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   Manila 2000-07-15 49.56978</span>
 <span class="r-in"><span><span class="co"># Identify highest risk scenario</span></span></span>
 <span class="r-in"><span><span class="va">worst</span> <span class="op">&lt;-</span> <span class="va">results</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">AUDPC</span><span class="op">)</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"Highest risk: %s, emergence %s, AUDPC = %.1f"</span>,</span></span>
 <span class="r-in"><span>        <span class="va">worst</span><span class="op">$</span><span class="va">location</span>, <span class="va">worst</span><span class="op">$</span><span class="va">emergence</span>, <span class="va">worst</span><span class="op">$</span><span class="va">AUDPC</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Highest risk: IRRI, emergence 2000-06-30, AUDPC = 40.8"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Highest risk: IRRI, emergence 2000-07-15, AUDPC = 49.6"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 4: Export for mapping or further analysis</span></span></span>
 <span class="r-in"><span><span class="va">wth</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_wth.html">get_wth</a></span><span class="op">(</span></span></span>

@@ -74,9 +74,10 @@ seir(
 
 - onset:
 
-  Days until disease onset **after emergence date** (1-indexed integer).
-  Value of 1 means disease begins on emergence day. When comparing with
-  legacy SEIR(), use `legacy_onset = onset - 1`.
+  Simulation day of primary inoculation (1-indexed integer). Value of 1
+  means disease begins on emergence day. When comparing with the
+  supplied 2009 legacy SEIR(), the same onset value aligns calendar
+  dates.
 
 - duration:
 
@@ -91,8 +92,8 @@ seir(
 
 - I0:
 
-  Initial infective sites (integer). Inoculum at `onset` day. Becomes
-  infectious after `p` days.
+  Requested primary infections (integer) at `onset`, limited by healthy
+  tissue. Becomes infectious after `p` days.
 
 - RcA:
 
@@ -129,7 +130,9 @@ seir(
   - Numeric vector: interpolated against age values
 
   - Function: `f(TEMP)` to calculate latent days based on daily
-    temperature Table 1 in Savary *et al.* (2012).
+    temperature Periods must be finite and at least one day. Variable
+    periods accumulate daily development at rate `1/p`. Table 1 in
+    Savary *et al.* (2012).
 
 - i:
 
@@ -343,7 +346,7 @@ The model tracks five site compartments over time:
 Daily transitions are driven by:
 
 - Infection rate: \\(R_c \times I \times \left(1 -
-  \frac{D}{S_x}\right)^a\\) (corrected for crowding & aggregation)
+  \frac{D}{H+D}\right)^a\\) (corrected for crowding & aggregation)
 
 - Latency progression: E→I after `p` days
 
@@ -351,7 +354,7 @@ Daily transitions are driven by:
 
 - Growth: H increases based on `RRG` (if room available)
 
-- Senescence: H and R decrease based on `RRS`
+- Senescence: H transfers to S based on `RRS`
 
 - Lesion expansion (optional): H→I directly via `RRLEX`
 
@@ -359,15 +362,20 @@ Daily transitions are driven by:
 
 At any day, the constraint is: \$\$ \text{sites}\_t + \text{latent}\_t +
 \text{infectious}\_t + \text{removed}\_t + \text{senesced}\_t = H_0 +
-\text{growth}\_t - \text{senescence}\_t \$\$ Accumulated growth is
-`sum(rgrowth)` and accumulated senescence is `sum(rsenesced)`. Small
-numerical deviations may occur due to floating-point arithmetic.
+\text{growth}\_t \$\$ Cumulative growth through day t is
+`cumsum(rgrowth)[t]`. Small numerical deviations may occur due to
+floating-point arithmetic. States and flows are end-of-day values.
+Existing cohorts mature first; new infections and lesion expansion enter
+at the end of the day. Infection, expansion and physiological senescence
+compete proportionally for opening healthy sites when demand exceeds
+supply. Growth is nonnegative and limited by remaining capacity; new
+growth is available the next day.
 
 ## *a* – Aggregation Details
 
 The infection rate is computed as: \$\$\text{new infections} = I \times
-R_c \times \left(1 - \frac{D}{S_x}\right)^a\$\$ where `D` = diseased
-sites, `Sx` = carrying capacity, and `a` is the aggregation coefficient:
+R_c \times \left(1 - \frac{D}{H+D}\right)^a\$\$ where `D` = diseased
+sites, `H` = healthy sites, and `a` is the aggregation coefficient:
 
 - **a = 1** (random, binomial): Assumes pathogen can access all healthy
   sites equally. Maximum infection rate per unit of disease.
@@ -401,12 +409,12 @@ provide these.
 
 When `RRLEX > 0`, the model adds a direct pathway H→I, bypassing
 latency: \$\$\text{rlex}\_t = RRLEX \times I_t \times \left(1 -
-\frac{D}{S_x}\right)\$\$
+\frac{D}{H+D}\right)\$\$
 
-Lesion expansion is computed in a two-stage update to avoid circular
-dependency: (1) compute pre-expansion infectious sites, (2) compute
-rlex, (3) finalise infectious count. This ensures that *Rc*-driven
-infections and lesion expansion are properly sequenced.
+Infection and expansion use infectious sites after maturation and
+removal, but before new expansion. Newly expanded sites cannot transmit
+until the following daily step. Expansion is deducted from healthy sites
+immediately.
 
 ## References
 
@@ -528,7 +536,7 @@ head(res)
 #> 5:         0        0       0         0        0         0 14.16742 121.2557
 #> 6:         0        0       0         0        0         0 14.16742 121.2557
 attr(res, "AUDPC")  # area under disease progress curve
-#> [1] 0.02033845
+#> [1] 0.01593514
 
 # Example with lesion expansion (H→I bypass)
 res_lex <- seir(

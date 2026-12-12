@@ -20,7 +20,7 @@ and stored as an object attribute."><meta property="og:image" content="https://a
 
     <a class="navbar-brand me-2" href="../index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,7 +112,7 @@ is a valid model result with a calculated AUDPC.</p>
 <span class="r-in"><span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="disease_models.html">bacterial_blight</a></span><span class="op">(</span><span class="va">wth</span>, emergence <span class="op">=</span> <span class="st">"2000-06-30"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">audpc</span> <span class="op">&lt;-</span> <span class="fu">get_audpc</span><span class="op">(</span><span class="va">sim</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Bacterial blight AUDPC:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">audpc</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Bacterial blight AUDPC: 37.74"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Bacterial blight AUDPC: 28.05"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 2: Compare AUDPC across multiple diseases</span></span></span>
 <span class="r-in"><span><span class="va">diseases</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
@@ -128,14 +128,14 @@ is a valid model result with a calculated AUDPC.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">audpc_values</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    disease      AUDPC</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bb      bb 37.7406263</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> bs      bs  0.9795647</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> lb      lb 40.7539326</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sb      sb 29.0220116</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bb      bb 28.0520095</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> bs      bs  0.8693148</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> lb      lb 46.4794141</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sb      sb 29.9741031</span>
 <span class="r-in"><span><span class="co"># Identify most damaging disease</span></span></span>
 <span class="r-in"><span><span class="va">worst</span> <span class="op">&lt;-</span> <span class="va">audpc_values</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">audpc_values</span><span class="op">$</span><span class="va">AUDPC</span><span class="op">)</span>, <span class="op">]</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Most severe:"</span>, <span class="va">worst</span><span class="op">$</span><span class="va">disease</span>, <span class="st">"AUDPC ="</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">worst</span><span class="op">$</span><span class="va">AUDPC</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Most severe: lb AUDPC = 40.8"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Most severe: lb AUDPC = 46.5"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Example 3: Use in analysis pipeline</span></span></span>
 <span class="r-in"><span><span class="va">locations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span></span>
@@ -151,7 +151,7 @@ is a valid model result with a calculated AUDPC.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">audpc_by_location</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     IRRI   Manila </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 40.75393 40.75393 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46.47941 46.47941 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -89,7 +89,7 @@ summary_table
 #> Key: <emergence>
 #>        lat      lon    AUDPC  emergence
 #>      <num>    <num>    <num>     <char>
-#> 1: 14.6774 121.2556 37.74063 2000-06-30
+#> 1: 14.6774 121.2556 28.05201 2000-06-30
 # Output includes lat, lon, AUDPC, emergence
 
 # Example 2: Batch summarise multiple emergence dates
@@ -133,15 +133,15 @@ results$AUDPC <- mapply(function(loc_name, em_date) {
 
 results
 #>   location  emergence    AUDPC
-#> 1     IRRI 2000-06-30 40.75393
-#> 2   Manila 2000-06-30 40.75393
-#> 3     IRRI 2000-07-15 37.65884
-#> 4   Manila 2000-07-15 37.65884
+#> 1     IRRI 2000-06-30 46.47941
+#> 2   Manila 2000-06-30 46.47941
+#> 3     IRRI 2000-07-15 49.56978
+#> 4   Manila 2000-07-15 49.56978
 # Identify highest risk scenario
 worst <- results[which.max(results$AUDPC), ]
 sprintf("Highest risk: %s, emergence %s, AUDPC = %.1f",
         worst$location, worst$emergence, worst$AUDPC)
-#> [1] "Highest risk: IRRI, emergence 2000-06-30, AUDPC = 40.8"
+#> [1] "Highest risk: IRRI, emergence 2000-07-15, AUDPC = 49.6"
 
 # Example 4: Export for mapping or further analysis
 wth <- get_wth(

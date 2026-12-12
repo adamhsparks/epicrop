@@ -121,7 +121,6 @@ w1 <- get_epicrop_weather_list(
   duration = 120L,
   years = 2000:2001
 )
-#> Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.16742), start_date = "6/30",     duration = 120L, years = 2000:2001): could not find function "get_epicrop_weather_list"
 
 # ISO start date
 w2 <- get_epicrop_weather_list(
@@ -129,7 +128,6 @@ w2 <- get_epicrop_weather_list(
   start_date = "2000-06-30",
   duration = 120L
 )
-#> Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.16742), start_date = "2000-06-30",     duration = 120L): could not find function "get_epicrop_weather_list"
 
 # Multiple locations × multiple dates (cross mode)
 locations <- rbind(
@@ -143,7 +141,6 @@ w3 <- get_epicrop_weather_list(
   years = 2000:2001,
   mode = "cross"
 )
-#> Error in get_epicrop_weather_list(lonlat = locations, start_date = c("2000-06-30",     "6-30"), duration = 120L, years = 2000:2001, mode = "cross"): could not find function "get_epicrop_weather_list"
 
 # Multiple start dates for same location
 w4 <- get_epicrop_weather_list(
@@ -152,7 +149,6 @@ w4 <- get_epicrop_weather_list(
   duration = 90L,
   years = 2001:2003
 )
-#> Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.16742), start_date = c("-06-01",     "-06-14", "-06-30"), duration = 90L, years = 2001:2003): could not find function "get_epicrop_weather_list"
 # ERA5 instead of NASA POWER
 w5 <- get_epicrop_weather_list(
   lonlat = c(121.255669, 14.16742),
@@ -160,5 +156,4 @@ w5 <- get_epicrop_weather_list(
   duration = 120L,
   source = "era5"
 )
-#> Error in get_epicrop_weather_list(lonlat = c(121.255669, 14.16742), start_date = "2000-06-30",     duration = 120L, source = "era5"): could not find function "get_epicrop_weather_list"
 ```

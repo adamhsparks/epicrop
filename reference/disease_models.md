@@ -301,6 +301,12 @@ stb(
 )
 ```
 
+## Source
+
+[doi:10.6084/m9.figshare.1515055](https://doi.org/10.6084/m9.figshare.1515055)
+
+[doi:10.6084/m9.figshare.1515055](https://doi.org/10.6084/m9.figshare.1515055)
+
 ## Arguments
 
 - wth:
@@ -495,12 +501,12 @@ bb_sim <- bacterial_blight(
 head(bb_sim)
 #>    simday      dates    sites latent infectious removed senesced rateinf  rlex
 #>     <int>     <IDat>    <num>  <num>      <num>   <num>    <num>   <num> <num>
-#> 1:      1 2000-06-30 100.0000      0          0       0 1.000000       0     0
-#> 2:      2 2000-07-01 108.6875      0          0       0 2.086875       0     0
-#> 3:      3 2000-07-02 118.1002      0          0       0 3.267877       0     0
-#> 4:      4 2000-07-03 128.2934      0          0       0 4.550811       0     0
-#> 5:      5 2000-07-04 139.3254      0          0       0 5.944065       0     0
-#> 6:      6 2000-07-05 151.2581      0          0       0 7.456646       0     0
+#> 1:      1 2000-06-30 108.6875      0          0       0 1.000000       0     0
+#> 2:      2 2000-07-01 118.1002      0          0       0 2.086875       0     0
+#> 3:      3 2000-07-02 128.2934      0          0       0 3.267877       0     0
+#> 4:      4 2000-07-03 139.3254      0          0       0 4.550811       0     0
+#> 5:      5 2000-07-04 151.2581      0          0       0 5.944065       0     0
+#> 6:      6 2000-07-05 164.1564      0          0       0 7.456646       0     0
 #>    rtransfer rremoved  rgrowth rsenesced diseased intensity      lat      lon
 #>        <num>    <num>    <num>     <num>    <num>     <num>    <num>    <num>
 #> 1:         0        0  9.68750  1.000000        0         0 14.16742 121.2557
@@ -592,6 +598,8 @@ kim_lb <- modified_kim_leaf_blast(
   wth = wth,
   emergence = "2000-06-01"
 )
+#> Warning: partial argument match of 'i' to 'id'
+#> ! `duration` is <80 days.
 
 # Kim version has shorter duration and higher Sx (larger canopy model)
 plot(kim_lb$simday, kim_lb$intensity, type = "l",

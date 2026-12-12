@@ -20,7 +20,7 @@ components are less than or equal to 12."><meta property="og:image" content="htt
 
     <a class="navbar-brand me-2" href="../index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,23 +87,23 @@ represent either 7 January 2000 or 1 July 2000.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">.is_ambiguous_numeric_date</span><span class="op">(</span><span class="st">"07/01/2000"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .is_ambiguous_numeric_date("07/01/2000"):</span> could not find function ".is_ambiguous_numeric_date"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="co"># TRUE (could be July 1 or January 7)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">.is_ambiguous_numeric_date</span><span class="op">(</span><span class="st">"01-07-2000"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .is_ambiguous_numeric_date("01-07-2000"):</span> could not find function ".is_ambiguous_numeric_date"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 <span class="r-in"><span><span class="co"># TRUE</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">.is_ambiguous_numeric_date</span><span class="op">(</span><span class="st">"31/01/2000"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .is_ambiguous_numeric_date("31/01/2000"):</span> could not find function ".is_ambiguous_numeric_date"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="co"># FALSE (31 &gt; 12, clearly day-month-year)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">.is_ambiguous_numeric_date</span><span class="op">(</span><span class="st">"07/31/2000"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .is_ambiguous_numeric_date("07/31/2000"):</span> could not find function ".is_ambiguous_numeric_date"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="co"># FALSE (31 &gt; 12, clearly month-day-year)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">.is_ambiguous_numeric_date</span><span class="op">(</span><span class="st">"2000-07-01"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .is_ambiguous_numeric_date("2000-07-01"):</span> could not find function ".is_ambiguous_numeric_date"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] FALSE</span>
 <span class="r-in"><span><span class="co"># FALSE (ISO format with year first)</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

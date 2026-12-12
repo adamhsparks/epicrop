@@ -194,7 +194,6 @@ wth_list <- get_epicrop_weather_list(
   duration = 120L,
   years = years
 )
-#> Error in get_epicrop_weather_list(lonlat = lonlat, start_date = month_days,     duration = 120L, years = years): could not find function "get_epicrop_weather_list"
 
 # Run leaf blast model across all emergence dates
 results <- run_epicrop_model(
@@ -204,9 +203,16 @@ results <- run_epicrop_model(
   window_days = 120L,
   output = "audpc"
 )
-#> Error: object 'wth_list' not found
 head(results)
-#> Error: object 'results' not found
+#> Key: <emergence, AUDPC>
+#>           emergence    AUDPC
+#>    <epicrop.emerge>    <num>
+#> 1:       2001-06-01 49.38948
+#> 2:       2001-06-15 42.67799
+#> 3:       2001-07-01 37.11883
+#> 4:       2002-06-01 47.35571
+#> 5:       2002-06-15 51.34057
+#> 6:       2002-07-01 50.45977
 
 # --- Example 2: Full progression output for detailed analysis ---
 
@@ -217,16 +223,14 @@ full_results <- run_epicrop_model(
   window_days = 120L,
   output = "full"
 )
-#> Error: object 'wth_list' not found
 
 # Plot disease progression for first emergence date
 first_date <- emergence[1]
 sub <- full_results[emergence == first_date]
-#> Error: object 'full_results' not found
 plot(sub$simday, sub$intensity, type = "l",
      main = paste("Leaf Blast:", first_date),
      xlab = "Days After Emergence", ylab = "Disease Intensity")
-#> Error in sub$simday: object of type 'closure' is not subsettable
+
 
 # --- Example 3: Sensitivity analysis (modify RcOpt) ---
 
@@ -239,7 +243,7 @@ susceptible <- run_epicrop_model(
   output = "audpc",
   RcOpt = 1.14  # Default
 )
-#> Error: object 'wth_list' not found
+#> Error in seir(wth = wth, emergence = emergence, RcA = RcA %||% params$RcA,     RcT = RcT %||% params$RcT, RRG = RRG %||% params$RRG, RRS = RRS %||%         params$RRS, onset = 15L, duration = 120L, rhlim = rhlim %||%         90L, rainlim = rainlim %||% 5L, H0 = 600L, I0 = 1L, RcOpt = 1.14,     p = 5L, i = 20L, a = 1L, Sx = 30000L, simple_wetness = TRUE,     age_driver = "day", ...): formal argument "RcOpt" matched by multiple actual arguments
 
 # Resistant cultivar (lower infection rate)
 resistant <- run_epicrop_model(
@@ -250,14 +254,14 @@ resistant <- run_epicrop_model(
   output = "audpc",
   RcOpt = 0.8  # Lower
 )
-#> Error: object 'wth_list' not found
+#> Error in seir(wth = wth, emergence = emergence, RcA = RcA %||% params$RcA,     RcT = RcT %||% params$RcT, RRG = RRG %||% params$RRG, RRS = RRS %||%         params$RRS, onset = 15L, duration = 120L, rhlim = rhlim %||%         90L, rainlim = rainlim %||% 5L, H0 = 600L, I0 = 1L, RcOpt = 1.14,     p = 5L, i = 20L, a = 1L, Sx = 30000L, simple_wetness = TRUE,     age_driver = "day", ...): formal argument "RcOpt" matched by multiple actual arguments
 
 comparison <- data.table(
   emergence = susceptible$emergence,
   susceptible_AUDPC = susceptible$AUDPC,
   resistant_AUDPC = resistant$AUDPC
 )
-#> Error in data.table(emergence = susceptible$emergence, susceptible_AUDPC = susceptible$AUDPC,     resistant_AUDPC = resistant$AUDPC): could not find function "data.table"
+#> Error: object 'susceptible' not found
 comparison[, reduction := 1 - (resistant_AUDPC / susceptible_AUDPC)]
 #> Error: object 'comparison' not found
 comparison
@@ -277,7 +281,6 @@ wth_bundle <- get_epicrop_weather_list(
   years = years,
   mode = "cross"  # All location × date combinations
 )
-#> Error in get_epicrop_weather_list(lonlat = locations, start_date = month_days,     duration = 120L, years = years, mode = "cross"): could not find function "get_epicrop_weather_list"
 
 bundle_results <- run_epicrop_model(
   model_fun = leaf_blast,
@@ -286,9 +289,11 @@ bundle_results <- run_epicrop_model(
   window_days = 120L,
   output = "audpc"
 )
-#> Error: object 'wth_bundle' not found
 
 # Results now have a 'location' column
 bundle_results[, .N, by = location]
-#> Error: object 'bundle_results' not found
+#>    location     N
+#>      <char> <int>
+#> 1:     IRRI     9
+#> 2:   Laguna     9
 ```

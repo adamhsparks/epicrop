@@ -22,8 +22,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="SEIR Simulation Modelling of Crop Diseases">
-<meta name="description" content="Generic simulation modelling of crop diseases using a Susceptible-Exposed-Infectious-Removed (SEIR) model. This type of model was first described in botanical epidemiology by Zadoks (1971) &lt;doi:10.1094/Phyto-61-600&gt; and implemented in the EPIRICE model by Savary et al. (2012) &lt;doi:10.1016/j.cropro.2011.11.009&gt; detailing the models development, use and results from modelling global unmanaged epidemics of rice diseases for five major rice diseases, bacterial blight, brown spot, leaf blast, sheath blight and tungro. Specific functions are provided to simulate all of these diseases with a generic SEIR' model function that is suitable for parameterising for use with other pathosystems as demonstrated in Savary et al. 2012 and Kim et al. 2015 &lt;doi:10.1016/j.agrformet.2015.01.011&gt; along with two wheat diseases, brown (leaf) rust and Septoria tritici blotch as published in Savary et al. 2015 &lt;doi:10.1007/s10658-015-0650-7&gt;. Based on a fork of the `cropsim` package that only provided the EPIRICE model; enhanced functions for fetching and formatting weather data from the NASA POWER and ERA5 databases are also provided to simplify the process of running simulations.">
-<meta property="og:description" content="Generic simulation modelling of crop diseases using a Susceptible-Exposed-Infectious-Removed (SEIR) model. This type of model was first described in botanical epidemiology by Zadoks (1971) &lt;doi:10.1094/Phyto-61-600&gt; and implemented in the EPIRICE model by Savary et al. (2012) &lt;doi:10.1016/j.cropro.2011.11.009&gt; detailing the models development, use and results from modelling global unmanaged epidemics of rice diseases for five major rice diseases, bacterial blight, brown spot, leaf blast, sheath blight and tungro. Specific functions are provided to simulate all of these diseases with a generic SEIR' model function that is suitable for parameterising for use with other pathosystems as demonstrated in Savary et al. 2012 and Kim et al. 2015 &lt;doi:10.1016/j.agrformet.2015.01.011&gt; along with two wheat diseases, brown (leaf) rust and Septoria tritici blotch as published in Savary et al. 2015 &lt;doi:10.1007/s10658-015-0650-7&gt;. Based on a fork of the `cropsim` package that only provided the EPIRICE model; enhanced functions for fetching and formatting weather data from the NASA POWER and ERA5 databases are also provided to simplify the process of running simulations.">
+<meta name="description" content="Simulates crop disease epidemics using a generic Susceptible-Exposed-Infectious-Removed (SEIR) model. Zadoks (1971) &lt;doi:10.1094/Phyto-61-600&gt; first described this model for plant disease epidemiology. Savary et al. (2012) &lt;doi:10.1016/j.cropro.2011.11.009&gt; later implemented it in the EPIRICE rice-disease epidemic model and described its development, use, and results from simulations of unmanaged epidemics of five major rice diseases: bacterial blight, brown spot, leaf blast, sheath blight, and tungro. The package includes functions to simulate these rice diseases, as well as a generic SEIR function that can be parameterised for other pathosystems, as demonstrated by Savary et al. (2012) and Kim et al. (2015) &lt;doi:10.1016/j.agrformet.2015.01.011&gt;. It also includes functions from EPIWHEAT, a wheat-disease epidemic model, for two wheat diseases, brown (leaf) rust and Septoria tritici blotch, described in Savary et al. (2015) &lt;doi:10.1007/s10658-015-0650-7&gt;. Based on a fork of the cropsim package, which provided only the EPIRICE model, epicrop also provides functions to retrieve and format weather data from NASA (the National Aeronautics and Space Administration) POWER (Prediction of Worldwide Energy Resources) and ERA5, the fifth-generation reanalysis produced by the European Centre for Medium-Range Weather Forecasts (ECMWF).">
+<meta property="og:description" content="Simulates crop disease epidemics using a generic Susceptible-Exposed-Infectious-Removed (SEIR) model. Zadoks (1971) &lt;doi:10.1094/Phyto-61-600&gt; first described this model for plant disease epidemiology. Savary et al. (2012) &lt;doi:10.1016/j.cropro.2011.11.009&gt; later implemented it in the EPIRICE rice-disease epidemic model and described its development, use, and results from simulations of unmanaged epidemics of five major rice diseases: bacterial blight, brown spot, leaf blast, sheath blight, and tungro. The package includes functions to simulate these rice diseases, as well as a generic SEIR function that can be parameterised for other pathosystems, as demonstrated by Savary et al. (2012) and Kim et al. (2015) &lt;doi:10.1016/j.agrformet.2015.01.011&gt;. It also includes functions from EPIWHEAT, a wheat-disease epidemic model, for two wheat diseases, brown (leaf) rust and Septoria tritici blotch, described in Savary et al. (2015) &lt;doi:10.1007/s10658-015-0650-7&gt;. Based on a fork of the cropsim package, which provided only the EPIRICE model, epicrop also provides functions to retrieve and format weather data from NASA (the National Aeronautics and Space Administration) POWER (Prediction of Worldwide Energy Resources) and ERA5, the fifth-generation reanalysis produced by the European Centre for Medium-Range Weather Forecasts (ECMWF).">
 <meta property="og:image" content="https://adamhsparks.codeberg.page/epicrop/logo.png">
 <style>
   body { padding-top: 80px; }
@@ -38,7 +38,7 @@
 
     <a class="navbar-brand me-2" href="index.html">epicrop</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,8 @@
 
 <p>A fork of <a href="https://github.com/r-forge/cropsim/tree/master/pkg/cropsim" class="external-link">{cropsim}</a> (Hijmans <em>et al.</em> 2009) designed to make using the EPIRICE model (Savary <em>et al.</em> 2012) for rice diseases easier to use and to implement the EPIWHEAT model in the same R package. This package provides easy to use functions to fetch weather data from NASA POWER, via the <a href="https://cran.r-project.org/package=nasapower" class="external-link">{nasapower}</a> package (Sparks 2018) and ERA5 reanalysis data (Hersbach <em>et al.</em> 2020) (built in courtesy of Emerson Del Ponte) via <a href="https://open-meteo.com/en/docs/historical-weather-api" class="external-link">Open-Meteo</a> and predict disease intensity of five rice and two wheat diseases using a generic Susceptible-Exposed-Infectious-Removed (SEIR) model (Zadoks 1971) function, <code><a href="reference/seir.html">seir()</a></code>.</p>
 <p>This package fully implements the EPIRICE model first published in Savary <em>et al.</em> (2012), which introduces the model and uses it to model global epidemics of rice diseases illustrating the risk of bacterial blight, brown spot, leaf blast, sheath blight and rice tungro disease. Additional models included for rice are adapted from Kim <em>et al.</em> (2015) for rice sheath blight and leaf blast. The EPIWHEAT model first published in Savary <em>et al.</em> (2015) that was used to model potential epidemics of two wheat diseases, leaf rust and Septoria tritici blotch, is also included in this package.</p>
-<p>The modern core of <code><a href="reference/seir.html">seir()</a></code> in {epicrop} uses a different numerical integration approach than the legacy <code>SEIR()</code> in {cropsim}. While both implement the canonical SEIR formula (diseased = latent + infectious + removed), the modern version uses cumulative delay windows instead of forward Euler integration. This results in different dynamics and typically lower AUDPC values. Additionally, the modern <code><a href="reference/seir.html">seir()</a></code> is 1-indexed (standard R convention) while the legacy <code>SEIR()</code> is 0-indexed (as in the original EPIRICE publication by Savary <em>et al.</em> 2012).</p>
+<p>Both the modern <code><a href="reference/seir.html">seir()</a></code> implementation in {epicrop} and the legacy <code>SEIR()</code> implementation in {cropsim} use a discrete-time SEIR framework with delayed transitions between latent, infectious and removed compartments. The legacy implementation calculates compartment sizes by summing historical infection and transfer rates over sliding windows, whereas the modern implementation uses differences between cumulative sums to calculate these quantities more efficiently. Although these computational approaches are mathematically equivalent when window boundaries are identical, differences in window indexing, transition timing, initialisation and weather-data handling can result in different epidemic trajectories and area under the disease progress curve (AUDPC) values.</p>
+<p>The modern implementation also aligns the first simulation day with the emergence date, whereas the original implementation begins on the day preceding emergence. Care must therefore be taken to align calendar dates, crop age, environmental inputs and disease onset when comparing simulations between implementations.</p>
 <p>Scripts are available in <code>inst</code> that benchmark and validate this version against the original EPIRICE. As the original EPIWHEAT code is not available, no such comparisons are possible. I have recreated this as closely as possible to the original, while fixing minor bugs and implementing more efficient routines. In benchmarking this iteration is up to 57% faster in seasonal disease calculations than the original EPIRICE. This varies by OS and hardware, but the gains should be notable across large datasets, <em>e.g.</em>, several years of global data as in Savary <em>et al.</em> 2012.</p>
 <p>Users may also provide their own parameters to the generic <code><a href="reference/seir.html">seir()</a></code> function to simulate other crop diseases as long as the weather data provided meet the model’s requirements.</p>
 </div>
@@ -156,39 +157,65 @@
 <span></span>
 <span><span class="va">bb_sim</span></span>
 <span><span class="co">#&gt; $power</span></span>
-<span><span class="co">#&gt;      simday      dates    sites latent infectious  removed    senesced rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity     lat      lon</span></span>
-<span><span class="co">#&gt;       &lt;int&gt;     &lt;IDat&gt;    &lt;num&gt;  &lt;num&gt;      &lt;num&gt;    &lt;num&gt;       &lt;num&gt;   &lt;num&gt; &lt;num&gt;     &lt;num&gt;    &lt;num&gt;    &lt;num&gt;     &lt;num&gt;    &lt;num&gt;     &lt;num&gt;   &lt;num&gt;    &lt;num&gt;</span></span>
-<span><span class="co">#&gt;   1:      1 2000-07-01 100.0000      0     0.0000    0.000    1.000000       0     0         0  0.00000  9.68750  1.000000    0.000         0 14.6774 121.2556</span></span>
-<span><span class="co">#&gt;   2:      2 2000-07-02 108.6875      0     0.0000    0.000    2.086875       0     0         0  0.00000 10.49959  1.086875    0.000         0 14.6774 121.2556</span></span>
-<span><span class="co">#&gt;   3:      3 2000-07-03 118.1002      0     0.0000    0.000    3.267877       0     0         0  0.00000 11.37416  1.181002    0.000         0 14.6774 121.2556</span></span>
-<span><span class="co">#&gt;   4:      4 2000-07-04 128.2934      0     0.0000    0.000    4.550811       0     0         0  0.00000 12.31499  1.282934    0.000         0 14.6774 121.2556</span></span>
-<span><span class="co">#&gt;   5:      5 2000-07-05 139.3254      0     0.0000    0.000    5.944065       0     0         0  0.00000 13.32593  1.393254    0.000         0 14.6774 121.2556</span></span>
-<span><span class="co">#&gt;  ---                                                                                                                                                          </span></span>
-<span><span class="co">#&gt; 116:    116 2000-10-24   0.0000      0   396.0528 1404.565 2665.037553       0     0         0 43.67864  0.00000 39.691810 1800.618         1 14.6774 121.2556</span></span>
-<span><span class="co">#&gt; 117:    117 2000-10-25   0.0000      0   356.3610 1444.257 2712.120592       0     0         0 39.69181  0.00000 47.083039 1800.618         1 14.6774 121.2556</span></span>
-<span><span class="co">#&gt; 118:    118 2000-10-26   0.0000      0   309.2779 1491.340 2755.012575       0     0         0 47.08304  0.00000 42.891982 1800.618         1 14.6774 121.2556</span></span>
-<span><span class="co">#&gt; 119:    119 2000-10-27   0.0000      0   266.3860 1534.232 2791.854071       0     0         0 42.89198  0.00000 36.841497 1800.618         1 14.6774 121.2556</span></span>
-<span><span class="co">#&gt; 120:    120 2000-10-28   0.0000      0   229.5445 1571.073 2824.358958       0     0         0 36.84150  0.00000 32.504887 1800.618         1 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;      simday      dates    sites   latent infectious  removed    senesced  rateinf  rlex</span></span>
+<span><span class="co">#&gt;       &lt;int&gt;     &lt;IDat&gt;    &lt;num&gt;    &lt;num&gt;      &lt;num&gt;    &lt;num&gt;       &lt;num&gt;    &lt;num&gt; &lt;num&gt;</span></span>
+<span><span class="co">#&gt;   1:      1 2000-07-01 108.6875 0.000000     0.0000    0.000    1.000000 0.000000     0</span></span>
+<span><span class="co">#&gt;   2:      2 2000-07-02 118.1002 0.000000     0.0000    0.000    2.086875 0.000000     0</span></span>
+<span><span class="co">#&gt;   3:      3 2000-07-03 128.2934 0.000000     0.0000    0.000    3.267877 0.000000     0</span></span>
+<span><span class="co">#&gt;   4:      4 2000-07-04 139.3254 0.000000     0.0000    0.000    4.550811 0.000000     0</span></span>
+<span><span class="co">#&gt;   5:      5 2000-07-05 151.2581 0.000000     0.0000    0.000    5.944065 0.000000     0</span></span>
+<span><span class="co">#&gt;  ---                                                                                   </span></span>
+<span><span class="co">#&gt; 116:    116 2000-10-24 886.2470 8.445607   392.0251 1556.606 1351.701645 0.000000     0</span></span>
+<span><span class="co">#&gt; 117:    117 2000-10-25 884.6720 6.475471   357.0856 1596.106 1360.564116 2.590846     0</span></span>
+<span><span class="co">#&gt; 118:    118 2000-10-26 883.1872 5.061510   323.6760 1633.401 1369.410835 2.470663     0</span></span>
+<span><span class="co">#&gt; 119:    119 2000-10-27 882.0388 7.166880   291.3008 1665.776 1378.242707 2.105370     0</span></span>
+<span><span class="co">#&gt; 120:    120 2000-10-28 881.0205 9.114530   258.9240 1698.153 1387.063095 1.947650     0</span></span>
+<span><span class="co">#&gt;      rtransfer rremoved   rgrowth rsenesced diseased intensity     lat      lon</span></span>
+<span><span class="co">#&gt;          &lt;num&gt;    &lt;num&gt;     &lt;num&gt;     &lt;num&gt;    &lt;num&gt;     &lt;num&gt;   &lt;num&gt;    &lt;num&gt;</span></span>
+<span><span class="co">#&gt;   1:  0.000000  0.00000  9.687500  1.000000    0.000 0.0000000 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;   2:  0.000000  0.00000 10.499595  1.086875    0.000 0.0000000 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;   3:  0.000000  0.00000 11.374158  1.181002    0.000 0.0000000 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;   4:  0.000000  0.00000 12.314988  1.282934    0.000 0.0000000 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;   5:  0.000000  0.00000 13.325931  1.393254    0.000 0.0000000 14.6774 121.2556</span></span>
+<span><span class="co">#&gt;  ---                                                                           </span></span>
+<span><span class="co">#&gt; 116:  4.368365 43.32978  9.895462  8.852036 1957.077 0.3112343 14.6774 121.2556</span></span>
+<span><span class="co">#&gt; 117:  4.560982 39.50046  9.878229  8.862470 1959.668 0.2912606 14.6774 121.2556</span></span>
+<span><span class="co">#&gt; 118:  3.884625 37.29427  9.832591  8.846720 1962.138 0.2712524 14.6774 121.2556</span></span>
+<span><span class="co">#&gt; 119:  0.000000 32.37513  9.788879  8.831872 1964.244 0.2528302 14.6774 121.2556</span></span>
+<span><span class="co">#&gt; 120:  0.000000 32.37680  9.749772  8.820388 1966.191 0.2332679 14.6774 121.2556</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $era5</span></span>
-<span><span class="co">#&gt;      simday      dates    sites latent infectious  removed    senesced rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity   lat    lon</span></span>
-<span><span class="co">#&gt;       &lt;int&gt;     &lt;IDat&gt;    &lt;num&gt;  &lt;num&gt;      &lt;num&gt;    &lt;num&gt;       &lt;num&gt;   &lt;num&gt; &lt;num&gt;     &lt;num&gt;    &lt;num&gt;    &lt;num&gt;     &lt;num&gt;    &lt;num&gt;     &lt;num&gt; &lt;num&gt;  &lt;num&gt;</span></span>
-<span><span class="co">#&gt;   1:      1 2000-07-01 100.0000      0    0.00000    0.000    1.000000       0     0         0  0.00000  9.68750  1.000000     0.00         0 14.75 121.25</span></span>
-<span><span class="co">#&gt;   2:      2 2000-07-02 108.6875      0    0.00000    0.000    2.086875       0     0         0  0.00000 10.49959  1.086875     0.00         0 14.75 121.25</span></span>
-<span><span class="co">#&gt;   3:      3 2000-07-03 118.1002      0    0.00000    0.000    3.267877       0     0         0  0.00000 11.37416  1.181002     0.00         0 14.75 121.25</span></span>
-<span><span class="co">#&gt;   4:      4 2000-07-04 128.2934      0    0.00000    0.000    4.550811       0     0         0  0.00000 12.31499  1.282934     0.00         0 14.75 121.25</span></span>
-<span><span class="co">#&gt;   5:      5 2000-07-05 139.3254      0    0.00000    0.000    5.944065       0     0         0  0.00000 13.32593  1.393254     0.00         0 14.75 121.25</span></span>
-<span><span class="co">#&gt;  ---                                                                                                                                                      </span></span>
-<span><span class="co">#&gt; 116:    116 2000-10-24   0.0000      0   95.67886 1642.141 2664.640605       0     0         0 20.45989  0.00000 18.587944  1737.82         1 14.75 121.25</span></span>
-<span><span class="co">#&gt; 117:    117 2000-10-25   0.0000      0   77.09091 1660.729 2664.640605       0     0         0 18.58794  0.00000  0.000000  1737.82         1 14.75 121.25</span></span>
-<span><span class="co">#&gt; 118:    118 2000-10-26   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25</span></span>
-<span><span class="co">#&gt; 119:    119 2000-10-27   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25</span></span>
-<span><span class="co">#&gt; 120:    120 2000-10-28   0.0000      0   77.09091 1660.729 2664.640605       0     0         0  0.00000  0.00000  0.000000  1737.82         1 14.75 121.25</span></span></code></pre></div>
+<span><span class="co">#&gt;      simday      dates    sites                  latent infectious  removed    senesced</span></span>
+<span><span class="co">#&gt;       &lt;int&gt;     &lt;IDat&gt;    &lt;num&gt;                   &lt;num&gt;      &lt;num&gt;    &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt;   1:      1 2000-07-01 108.6875  0.00000000000000000000     0.0000    0.000    1.000000</span></span>
+<span><span class="co">#&gt;   2:      2 2000-07-02 118.1002  0.00000000000000000000     0.0000    0.000    2.086875</span></span>
+<span><span class="co">#&gt;   3:      3 2000-07-03 128.2934  0.00000000000000000000     0.0000    0.000    3.267877</span></span>
+<span><span class="co">#&gt;   4:      4 2000-07-04 139.3254  0.00000000000000000000     0.0000    0.000    4.550811</span></span>
+<span><span class="co">#&gt;   5:      5 2000-07-05 151.2581  0.00000000000000000000     0.0000    0.000    5.944065</span></span>
+<span><span class="co">#&gt;  ---                                                                                   </span></span>
+<span><span class="co">#&gt; 116:    116 2000-10-24 938.4046  1.73399424778557564863   155.2769 1725.467 1206.904062</span></span>
+<span><span class="co">#&gt; 117:    117 2000-10-25 940.1382 -0.00000000000007394085   157.0109 1725.467 1216.288108</span></span>
+<span><span class="co">#&gt; 118:    118 2000-10-26 940.3926  1.43149176130200794788   157.0109 1725.467 1225.689491</span></span>
+<span><span class="co">#&gt; 119:    119 2000-10-27 942.0294  1.43149176130200794788   157.0109 1725.467 1235.093417</span></span>
+<span><span class="co">#&gt; 120:    120 2000-10-28 942.3494  2.70296467477507462718   135.4198 1747.058 1244.513711</span></span>
+<span><span class="co">#&gt;       rateinf  rlex rtransfer rremoved  rgrowth rsenesced diseased intensity   lat    lon</span></span>
+<span><span class="co">#&gt;         &lt;num&gt; &lt;num&gt;     &lt;num&gt;    &lt;num&gt;    &lt;num&gt;     &lt;num&gt;    &lt;num&gt;     &lt;num&gt; &lt;num&gt;  &lt;num&gt;</span></span>
+<span><span class="co">#&gt;   1: 0.000000     0  0.000000   0.0000  9.68750  1.000000    0.000 0.0000000 14.75 121.25</span></span>
+<span><span class="co">#&gt;   2: 0.000000     0  0.000000   0.0000 10.49959  1.086875    0.000 0.0000000 14.75 121.25</span></span>
+<span><span class="co">#&gt;   3: 0.000000     0  0.000000   0.0000 11.37416  1.181002    0.000 0.0000000 14.75 121.25</span></span>
+<span><span class="co">#&gt;   4: 0.000000     0  0.000000   0.0000 12.31499  1.282934    0.000 0.0000000 14.75 121.25</span></span>
+<span><span class="co">#&gt;   5: 0.000000     0  0.000000   0.0000 13.32593  1.393254    0.000 0.0000000 14.75 121.25</span></span>
+<span><span class="co">#&gt;  ---                                                                                     </span></span>
+<span><span class="co">#&gt; 116: 0.000000     0  2.048432   0.0000 11.14873  9.366221 1882.478 0.1433345 14.75 121.25</span></span>
+<span><span class="co">#&gt; 117: 0.000000     0  1.733994   0.0000 11.11767  9.384046 1882.478 0.1431080 14.75 121.25</span></span>
+<span><span class="co">#&gt; 118: 1.431492     0  0.000000   0.0000 11.08728  9.401382 1883.910 0.1441912 14.75 121.25</span></span>
+<span><span class="co">#&gt; 119: 0.000000     0  0.000000   0.0000 11.04073  9.403926 1883.910 0.1439767 14.75 121.25</span></span>
+<span><span class="co">#&gt; 120: 1.271473     0  0.000000  21.5911 11.01177  9.420294 1885.181 0.1278355 14.75 121.25</span></span></code></pre></div>
 <p>Lastly, you can visualise the result of the model run.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-datatable.com" class="external-link">data.table</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; data.table 1.18.6.1 using 7 threads (see ?getDTthreads).  Latest news: r-datatable.com</span></span>
+<span><span class="co">#&gt; data.table 1.18.6.1 using 5 threads (see ?getDTthreads).  Latest news: r-datatable.com</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Attaching package: 'data.table'</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -215,8 +242,8 @@
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_classic</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="reference/figures/README-plot-1.png" alt="Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649." width="100%"><p class="caption">
-Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-10-05). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649.
+<img src="reference/figures/README-plot-1.png" alt="Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-12-12). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649." width="100%"><p class="caption">
+Bacterial blight disease progress over time. Results for wet season year 2000 at IRRI Zeigler Experiment Station shown. Weather data used to run the model were obtained from the NASA Langley Research Center POWER Project funded through the NASA Earth Science Directorate Applied Science Program, and from the Copernicus Climate Change Service (C3S): ERA5 hourly data on single levels from 1940 to present, Climate Data Store (CDS), DOI: 10.24381/cds.adbb2d47, accessed via Open-Meteo (Accessed on 2026-12-12). Zippenfenig, P. (2023) Open-Meteo.com Weather API. Zenodo. doi: 10.5281/ZENODO.7970649.
 </p>
 </div>
 </div>
@@ -232,15 +259,16 @@ Bacterial blight disease progress over time. Results for wet season year 2000 at
 <div class="section level2">
 <h2 id="code-coverage">Code Coverage<a class="anchor" aria-label="anchor" href="#code-coverage"></a>
 </h2>
-<pre><code><span><span class="co">#&gt; epicrop Coverage: 96.72%</span></span>
-<span><span class="co">#&gt; R/interpolation.R: 80.34%</span></span>
-<span><span class="co">#&gt; R/validation.R: 84.62%</span></span>
-<span><span class="co">#&gt; R/format_wth.R: 91.18%</span></span>
-<span><span class="co">#&gt; R/get_wth.R: 94.12%</span></span>
-<span><span class="co">#&gt; R/leaf_wetness.R: 97.54%</span></span>
-<span><span class="co">#&gt; R/audpc.R: 97.83%</span></span>
-<span><span class="co">#&gt; R/run_epicrop_model.R: 99.26%</span></span>
-<span><span class="co">#&gt; R/seir.R: 99.32%</span></span>
+<pre><code><span><span class="co">#&gt; epicrop Coverage: 95.99%</span></span>
+<span><span class="co">#&gt; R/interpolation.R: 80.58%</span></span>
+<span><span class="co">#&gt; R/validation.R: 86.96%</span></span>
+<span><span class="co">#&gt; R/format_wth.R: 91.94%</span></span>
+<span><span class="co">#&gt; R/get_wth.R: 93.66%</span></span>
+<span><span class="co">#&gt; R/seir-core.R: 94.81%</span></span>
+<span><span class="co">#&gt; R/seir.R: 97.06%</span></span>
+<span><span class="co">#&gt; R/leaf_wetness.R: 97.35%</span></span>
+<span><span class="co">#&gt; R/audpc.R: 97.50%</span></span>
+<span><span class="co">#&gt; R/run_epicrop_model.R: 99.07%</span></span>
 <span><span class="co">#&gt; R/build_epicrop_emergence.R: 100.00%</span></span>
 <span><span class="co">#&gt; R/disease_models.R: 100.00%</span></span>
 <span><span class="co">#&gt; R/epi_get_params.R: 100.00%</span></span>
@@ -249,7 +277,7 @@ Bacterial blight disease progress over time. Results for wet season year 2000 at
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>
 </h2>
-<p>Please note that the epicrop project is released with a <a href="https://codeberg.org/adamhsparks/epicrop/src/branch/main/CODE_OF_CONDUCT.md" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
+<p>Please note that the {epicrop} project is released with a <a href="https://codeberg.org/adamhsparks/epicrop/src/branch/main/CODE_OF_CONDUCT.md" class="external-link">Contributor Code of Conduct</a>. By contributing to this project, you agree to abide by its terms.</p>
 </div>
 <div class="section level2">
 <h2 id="other-implementations-in-r">Other Implementations in R<a class="anchor" aria-label="anchor" href="#other-implementations-in-r"></a>
@@ -257,6 +285,7 @@ Bacterial blight disease progress over time. Results for wet season year 2000 at
 <ul>
 <li><p>The EPIRICE model was originally written in R as a part of the <a href="https://github.com/r-forge/cropsim/tree/master/pkg/cropsim" class="external-link">{cropsim}</a> package (Hijmans <em>et al.</em> 2009).</p></li>
 <li><p>The EPIRICE model is also available from CRAN in the <a href="https://cran.r-project.org/package=ZeBook" class="external-link">{ZeBook}</a> package (Brun <em>et al.</em> 2018) to accompany, “Working with dynamic crop models: methods, tools and examples for agriculture and environment” (Wallach <em>et al.</em> 2018).</p></li>
+<li><p>The modified version used by Kim <em>et al.</em> (2015) is available from Figshare, <a href="https://doi.org/10.6084/m9.figshare.1515055" class="external-link uri">https://doi.org/10.6084/m9.figshare.1515055</a>.</p></li>
 </ul>
 </div>
 </div>
@@ -325,9 +354,6 @@ Bacterial blight disease progress over time. Results for wet season year 2000 at
 <ul class="list-unstyled">
 <li><a href="https://www.repostatus.org/#active" class="external-link"><img src="https://www.repostatus.org/badges/latest/active.svg" alt="Project Status: Active – The project has reached a stable, usable state and is being actively developed."></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-green.svg" alt="Lifecycle: stable"></a></li>
-<li><a href="https://zenodo.org/badge/latestdoi/58613738" class="external-link"><img src="https://zenodo.org/badge/58613738.svg" alt="DOI"></a></li>
-<li><a href="#code-coverage"><img src="https://img.shields.io/badge/code_coverage-96.7%25-green" alt="Code Coverage: 96.7%"></a></li>
-<li><a href="https://CRAN.R-project.org/package=epicrop" class="external-link"><img src="https://www.r-pkg.org/badges/version/epicrop" alt="CRAN status"></a></li>
 </ul>
 </div>
 

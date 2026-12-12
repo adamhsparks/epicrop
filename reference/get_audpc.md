@@ -65,7 +65,7 @@ wth <- get_wth(
 sim <- bacterial_blight(wth, emergence = "2000-06-30")
 audpc <- get_audpc(sim)
 paste("Bacterial blight AUDPC:", round(audpc, 2))
-#> [1] "Bacterial blight AUDPC: 37.74"
+#> [1] "Bacterial blight AUDPC: 28.05"
 
 # Example 2: Compare AUDPC across multiple diseases
 diseases <- list(
@@ -81,14 +81,14 @@ audpc_values <- data.frame(
 )
 audpc_values
 #>    disease      AUDPC
-#> bb      bb 37.7406263
-#> bs      bs  0.9795647
-#> lb      lb 40.7539326
-#> sb      sb 29.0220116
+#> bb      bb 28.0520095
+#> bs      bs  0.8693148
+#> lb      lb 46.4794141
+#> sb      sb 29.9741031
 # Identify most damaging disease
 worst <- audpc_values[which.max(audpc_values$AUDPC), ]
 paste("Most severe:", worst$disease, "AUDPC =", round(worst$AUDPC, 1))
-#> [1] "Most severe: lb AUDPC = 40.8"
+#> [1] "Most severe: lb AUDPC = 46.5"
 
 # Example 3: Use in analysis pipeline
 locations <- list(
@@ -104,5 +104,5 @@ audpc_by_location <- sapply(locations, function(lonlat) {
 
 audpc_by_location
 #>     IRRI   Manila 
-#> 40.75393 40.75393 
+#> 46.47941 46.47941 
 ```

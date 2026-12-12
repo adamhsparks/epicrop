@@ -1,17 +1,5 @@
 # Changelog
 
-## epicrop 1.0.1
-
-### Bug fixes
-
-- Replace
-  [`fetch_epicrop_weather_list()`](https://rdrr.io/pkg/epicrop/man/fetch_epicrop_weather_list.html)
-  calls with correct
-  [`get_epicrop_weather_list()`](https://adamhsparks.codeberg.page/epicrop/reference/get_epicrop_weather_list.md),
-  thanks, Emerson!
-- [`brown_rust()`](https://adamhsparks.codeberg.page/epicrop/reference/disease_models.md)
-  now ignores rainfall and leaf wetness as in Savary *et al.* 2015.
-
 ## epicrop 1.0.0
 
 ### Major Changes

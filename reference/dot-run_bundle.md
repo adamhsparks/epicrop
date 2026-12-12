@@ -97,7 +97,6 @@ wth_bundle <- get_epicrop_weather_list(
   years = 2001:2003,
   mode = "cross"
 )
-#> Error in get_epicrop_weather_list(lonlat = locations, start_date = "-06-30",     duration = 120L, years = 2001:2003, mode = "cross"): could not find function "get_epicrop_weather_list"
 
 results <- .run_bundle(
   leaf_blast,
@@ -106,6 +105,5 @@ results <- .run_bundle(
   window_days = 120L,
   output = "audpc"
 )
-#> Error in .run_bundle(leaf_blast, emergence, wth_bundle, window_days = 120L,     output = "audpc"): could not find function ".run_bundle"
 # Results now include a 'location' column
 ```
