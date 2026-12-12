@@ -1,6 +1,8 @@
 ## Submission
 
-This is a resubmission to CRAN with changes requested.
+This is a resubmission to CRAN with changes requested and bug fixes.
+
+Requested changes by CRAN:
 
 - \dontrun has been replaced with \donttest in examples
 - The Description field has been edited to use single quotes properly and expand any acronyms
