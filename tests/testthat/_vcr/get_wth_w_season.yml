@@ -1,0 +1,45 @@
+http_interactions:
+- request:
+    method: GET
+    uri: https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MIN%2CT2M_MAX%2CRH2M%2CPRECTOTCORR&community=ag&start=20150115&end=20150116&longitude=151.81&latitude=-27.48&format=csv&time-standard=LST&user=nasapower4r
+  response:
+    status: 200
+    headers:
+      content-disposition: attachment; filename=POWER_Point_Daily_20150115_20150116_027d48S_151d81E_LST.csv
+      content-language: en-US
+      content-length: '825'
+      content-type: text/csv
+      date: Sat, 12 Dec 2026 11:02:51 GMT
+      status: 'HTTP/2 200 '
+      vary: Origin
+      via: 1.1 b0ed3228e2318f49398befe37efd26c4.cloudfront.net (CloudFront), 1.1 313121a9d9425c6a980dd2bbe64fb5dc.cloudfront.net
+        (CloudFront)
+      x-amz-apigw-id: IRN6QE2ovHcEZiA=
+      x-amz-cf-id: uF7LeiJ12pFvOJlmKbCvrJW5QEe2sIS2EwhC4Ai962YIBsP1koDilA==
+      x-amz-cf-pop:
+      - PER50-P3
+      - PER50-P3
+      x-amzn-remapped-content-length: '825'
+      x-amzn-requestid: 8c70a965-0486-4995-9c83-c6a48091a029
+      x-amzn-trace-id: Root=1-6b1d29da-395bd28a7fd6e08a45cdcee8;Parent=284c25464a052bc9;Sampled=0;Lineage=1:de7b4c15:0
+      x-app-name: daily
+      x-app-version: v2.10.5
+      x-archive-time: '0.335'
+      x-cache: Miss from cloudfront
+      x-data-sources: merra2,power
+      x-objects-time: '0.0'
+      x-process-time: '0.01'
+      x-service-time: '0.345'
+    body:
+      string: "-BEGIN HEADER-\r\nNASA/POWER Source Native Resolution Daily Data \r\nDates
+        (month/day/year): 01/15/2015 through 01/16/2015 in LST\r\nLocation: latitude
+        \ -27.48   longitude 151.81 \r\nelevation from MERRA-2: Average for 0.5 x
+        0.625 degree lat/lon region = 442.77 meters\r\nThe value for missing source
+        data that cannot be computed or is outside of the sources availability range:
+        -999 \r\nparameter(s): \r\nT2M             MERRA-2 Temperature at 2 Meters
+        (C) \r\nT2M_MIN         MERRA-2 Temperature at 2 Meters Minimum (C) \r\nT2M_MAX
+        \        MERRA-2 Temperature at 2 Meters Maximum (C) \r\nRH2M            MERRA-2
+        Relative Humidity at 2 Meters (%) \r\nPRECTOTCORR     MERRA-2 Precipitation
+        Corrected (mm/day) \r\n-END HEADER-\r\nYEAR,DOY,T2M,T2M_MIN,T2M_MAX,RH2M,PRECTOTCORR\r\n2015,15,25.96,19.72,33.43,59.39,1.8\r\n2015,16,26.05,17.67,34.57,46.68,0.03\r\n"
+  recorded_at: 2026-12-12 11:02:51
+recorded_with: VCR-vcr/2.1.0
