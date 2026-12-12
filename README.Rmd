@@ -27,10 +27,12 @@ This package fully implements the EPIRICE model first published in Savary *et al
 Additional models included for rice are adapted from Kim *et al.* (2015) for rice sheath blight and leaf blast.
 The EPIWHEAT model first published in Savary *et al.* (2015) that was used to model potential epidemics of two wheat diseases, leaf rust and Septoria tritici blotch, is also included in this package.
 
-The modern core of `seir()` in {epicrop} uses a different numerical integration approach than the legacy `SEIR()` in {cropsim}.
-While both implement the canonical SEIR formula (diseased = latent + infectious + removed), the modern version uses cumulative delay windows instead of forward Euler integration.
-This results in different dynamics and typically lower AUDPC values.
-Additionally, the modern `seir()` is 1-indexed (standard R convention) while the legacy `SEIR()` is 0-indexed (as in the original EPIRICE publication by Savary *et al.* 2012).
+Both the modern `seir()` implementation in {epicrop} and the legacy `SEIR()` implementation in {cropsim} use a discrete-time SEIR framework with delayed transitions between latent, infectious and removed compartments.
+The legacy implementation calculates compartment sizes by summing historical infection and transfer rates over sliding windows, whereas the modern implementation uses differences between cumulative sums to calculate these quantities more efficiently.
+Although these computational approaches are mathematically equivalent when window boundaries are identical, differences in window indexing, transition timing, initialisation and weather-data handling can result in different epidemic trajectories and area under the disease progress curve (AUDPC) values.
+
+The modern implementation also aligns the first simulation day with the emergence date, whereas the original implementation begins on the day preceding emergence.
+Care must therefore be taken to align calendar dates, crop age, environmental inputs and disease onset when comparing simulations between implementations.
 
 Scripts are available in `inst` that benchmark and validate this version against the original EPIRICE.
 As the original EPIWHEAT code is not available, no such comparisons are possible.
