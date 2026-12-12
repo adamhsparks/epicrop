@@ -425,18 +425,18 @@ seir <- function(
   )
 
   p_days <- .expand_daily(
-      x = p,
-      w = w,
-      age_values = age_values,
-      duration = duration,
-      fn_input = "temp"
+    x = p,
+    w = w,
+    age_values = age_values,
+    duration = duration,
+    fn_input = "temp"
   )
   i_days <- .expand_daily(
-      x = i,
-      w = w,
-      age_values = age_values,
-      duration = duration,
-      fn_input = "temp"
+    x = i,
+    w = w,
+    age_values = age_values,
+    duration = duration,
+    fn_input = "temp"
   )
 
   RRG_vals <- if (is.null(RRG)) {
@@ -470,7 +470,7 @@ seir <- function(
   }
 
   a_vals <- pmax(1, .interp(a, age_values))
-  lex <- .prepare_lesion_expansion(
+  RRLEX_vals <- .prepare_lesion_expansion(
     RRLEX = RRLEX,
     w = w,
     age_values = age_values,
@@ -483,7 +483,6 @@ seir <- function(
   )
 
   out <- .run_seir_core(
-    lex_on = lex$lex_on,
     duration = duration,
     onset_idx = inoc$onset_idx,
     H0 = H0,
@@ -495,7 +494,7 @@ seir <- function(
     RRS_vals = RRS_vals,
     a_vals = a_vals,
     Sx = Sx,
-    RRLEX_vals = lex$RRLEX_vals
+    RRLEX_vals = RRLEX_vals
   )
 
   .finalise_output(out = out, w = w, duration = duration)
@@ -901,8 +900,7 @@ seir <- function(
 
 #' Prepare Lesion-Expansion Inputs for Core SEIR Engine
 #'
-#' Internal helper that derives daily lesion-expansion rates and determines
-#' whether lesion expansion is active.
+#' Internal helper that derives daily lesion-expansion rates.
 #'
 #' @param RRLEX Lesion expansion specification (`NULL`, scalar, vector/matrix,
 #'   or function) as accepted by `seir()`.
@@ -911,10 +909,7 @@ seir <- function(
 #' @param duration Integer simulation length.
 #'
 #' @returns
-#' A named list with:
-#' * `lex_on`: logical scalar, `TRUE` if any daily RRLEX > 0;
-#' * `RRLEX_vals`: numeric vector of daily rates, or `NULL` when RRLEX is
-#'    `NULL`.
+#' Numeric vector of daily rates, or `NULL` when RRLEX is `NULL`.
 #'
 #' @seealso [seir()], [.expand_daily()]
 #' @autoglobal
@@ -922,10 +917,10 @@ seir <- function(
 #' @dev
 .prepare_lesion_expansion <- function(RRLEX, w, age_values, duration) {
   if (is.null(RRLEX)) {
-    return(list(lex_on = FALSE, RRLEX_vals = NULL))
+    return(NULL)
   }
 
-  vals <- pmax(
+  pmax(
     0,
     .expand_daily(
       RRLEX,
@@ -934,11 +929,6 @@ seir <- function(
       duration,
       fn_input = "temp"
     )
-  )
-
-  list(
-    lex_on = any(vals > 0),
-    RRLEX_vals = vals
   )
 }
 
@@ -1036,3 +1026,4 @@ seir <- function(
   data.table::setattr(out, "class", c("epicrop.sim", class(out)))
   out[]
 }
+
