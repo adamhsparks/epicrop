@@ -285,19 +285,6 @@
     },
     {
       "@type": "SoftwareApplication",
-      "identifier": "vcr",
-      "name": "vcr",
-      "version": ">= 0.6.0",
-      "provider": {
-        "@id": "https://cran.r-project.org",
-        "@type": "Organization",
-        "name": "Comprehensive R Archive Network (CRAN)",
-        "url": "https://cran.r-project.org"
-      },
-      "sameAs": "https://CRAN.R-project.org/package=vcr"
-    },
-    {
-      "@type": "SoftwareApplication",
       "identifier": "withr",
       "name": "withr",
       "provider": {
@@ -417,7 +404,7 @@
   },
   "applicationCategory": "Tools",
   "keywords": ["crop-disease", "plant-pathology", "plant-disease-epidemiology", "seir-model", "compartmental-model", "disease-simulation", "crop-modeling", "crop-protection", "epirice", "epiwheat", "rice", "wheat", "nasa-power", "era5", "weather-data"],
-  "fileSize": "1602.515KB",
+  "fileSize": "1130.143KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
