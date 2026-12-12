@@ -20,12 +20,12 @@
 #' * **Senesced sites (S)**: Physiologically dead
 #'
 #' Daily transitions are driven by:
-#' * Infection rate: \eqn{R_c \times I \times \left(1 - \frac{D}{S_x}\right)^a}{Rc * I * (1 - D/Sx)^a}
+#' * Infection rate: \eqn{R_c \times I \times \left(1 - \frac{D}{H+D}\right)^a}{Rc * I * (1 - D/(H+D))^a}
 #'    (corrected for crowding & aggregation)
 #' * Latency progression: E→I after `p` days
 #' * Recovery: I→R after `i` days
 #' * Growth: H increases based on `RRG` (if room available)
-#' * Senescence: H and R decrease based on `RRS`
+#' * Senescence: H transfers to S based on `RRS`
 #' * Lesion expansion (optional): H→I directly via `RRLEX`
 #'
 #' @param wth A `data.frame` of class `epicrop.wth` from [get_wth()] or
@@ -50,15 +50,15 @@
 #'
 #' @param emergence Plant emergence (transplanting for rice) date in
 #'   `YYYY-MM-DD` format (character).
-#' @param onset Days until disease onset **after emergence date** (1-indexed
+#' @param onset Simulation day of primary inoculation (1-indexed
 #'   integer). Value of 1 means disease begins on emergence day. When comparing
-#'   with legacy SEIR(), use `legacy_onset = onset - 1`.
+#'   with the supplied 2009 legacy SEIR(), the same onset value aligns calendar dates.
 #' @param duration Growing season length / simulation duration (integer days).
 #'   Table 1 in Savary *et al.* (2012) discusses typical ranges per rice crop.
 #'   This value *must be* >2, but a warning is emitted for values <80 days.
 #' @param H0 Initial healthy sites (integer). Starting condition for compartment
 #'   H at emergence. Typically 1000 or proportional to plant canopy size.
-#' @param I0 Initial infective sites (integer). Inoculum at `onset` day.
+#' @param I0 Requested primary infections (integer) at `onset`, limited by healthy tissue.
 #'   Becomes infectious after `p` days.
 #' @param RcA Age-based modifier for basic infection rate *Rc* (numeric matrix).
 #'   Two-column format:
@@ -78,6 +78,7 @@
 #'   * Integer: constant duration across growing season
 #'   * Numeric vector: interpolated against age values
 #'   * Function: `f(TEMP)` to calculate latent days based on daily temperature
+#'   Periods must be finite and at least one day. Variable periods accumulate daily development at rate `1/p`.
 #'   Table 1 in Savary *et al.* (2012).
 #' @param i Infectious period duration (days). Same flexibility as `p`.
 #'   Table 1 in Savary *et al.* (2012).
@@ -186,17 +187,21 @@
 #' At any day, the constraint is:
 #' \deqn{
 #'   \text{sites}_t + \text{latent}_t + \text{infectious}_t + \text{removed}_t + \text{senesced}_t
-#'   = H_0 + \text{growth}_t - \text{senescence}_t
-#' }{sites[t] + latent[t] + infectious[t] + removed[t] + senesced[t] = H0 + cumulative_growth[t] - cumulative_senescence[t]}
-#' Accumulated growth is `sum(rgrowth)` and accumulated senescence is
-#' `sum(rsenesced)`. Small numerical deviations may occur due to floating-point
-#' arithmetic.
+#'   = H_0 + \text{growth}_t
+#' }{sites[t] + latent[t] + infectious[t] + removed[t] + senesced[t] = H0 + cumulative_growth[t]}
+#' Cumulative growth through day t is `cumsum(rgrowth)[t]`. Small numerical
+#' deviations may occur due to floating-point arithmetic.
+#' States and flows are end-of-day values. Existing cohorts mature first;
+#' new infections and lesion expansion enter at the end of the day.
+#' Infection, expansion and physiological senescence compete proportionally
+#' for opening healthy sites when demand exceeds supply. Growth is nonnegative
+#' and limited by remaining capacity; new growth is available the next day.
 #'
 #' @section _a_ -- Aggregation Details:
 #'
 #' The infection rate is computed as:
-#' \deqn{\text{new infections} = I \times R_c \times \left(1 - \frac{D}{S_x}\right)^a}{new_infections = I * Rc * (1 - D/Sx)^a}
-#' where `D` = diseased sites, `Sx` = carrying capacity, and `a` is the
+#' \deqn{\text{new infections} = I \times R_c \times \left(1 - \frac{D}{H+D}\right)^a}{new_infections = I * Rc * (1 - D/(H+D))^a}
+#' where `D` = diseased sites, `H` = healthy sites, and `a` is the
 #' aggregation coefficient:
 #' * **a = 1** (random, binomial): Assumes pathogen can access all healthy sites
 #'   equally. Maximum infection rate per unit of disease.
@@ -224,12 +229,11 @@
 #' @section Lesion Expansion Dynamics:
 #'
 #' When `RRLEX > 0`, the model adds a direct pathway H→I, bypassing latency:
-#' \deqn{\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{S_x}\right)}{rlex[t] = RRLEX * I[t] * (1 - D/Sx)}
+#' \deqn{\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{H+D}\right)}{rlex[t] = RRLEX * I[t] * (1 - D/(H+D))}
 #'
-#' Lesion expansion is computed in a two-stage update to avoid circular
-#' dependency: (1) compute pre-expansion infectious sites, (2) compute rlex,
-#' (3) finalise infectious count. This ensures that *Rc*-driven infections and
-#' lesion expansion are properly sequenced.
+#' Infection and expansion use infectious sites after maturation and removal,
+#' but before new expansion. Newly expanded sites cannot transmit until the
+#' following daily step. Expansion is deducted from healthy sites immediately.
 #'
 #' @references
 #' Sparks, A. H., P. D. Esker, M. Bates, W. Dall' Acqua, Z. Guo, V. Segovia,
@@ -367,7 +371,7 @@ seir <- function(
   }
 
   if (duration < 80L) {
-    if (duration < 2L) {
+    if (duration <= 2L) {
       cli::cli_abort(
         x = "{.arg duration} is <2 days.",
         i = "For the model to work, duration must be >2 days,
@@ -420,25 +424,19 @@ seir <- function(
     thermal_time = thermal_time
   )
 
-  p_days <- pmax(
-    0,
-    .expand_daily(
+  p_days <- .expand_daily(
       x = p,
       w = w,
       age_values = age_values,
       duration = duration,
       fn_input = "temp"
-    )
   )
-  i_days <- pmax(
-    0,
-    .expand_daily(
+  i_days <- .expand_daily(
       x = i,
       w = w,
       age_values = age_values,
       duration = duration,
       fn_input = "temp"
-    )
   )
 
   RRG_vals <- if (is.null(RRG)) {
@@ -501,300 +499,6 @@ seir <- function(
   )
 
   .finalise_output(out = out, w = w, duration = duration)
-}
-
-#' SEIR Core Simulation (No Lesion Expansion)
-#'
-#' Internal workhorse for SEIR model without lesion expansion. Implements the
-#' standard Susceptible-Exposed-Infectious-Removed compartmental model using
-#' efficient cumulative sum techniques to avoid O(n²) nested loops.
-#'
-#' @section Algorithm:
-#'
-#' Computes daily transitions using lagged cumulative sums to efficiently
-#' extract windowed counts (infectious periods are handled via integer delays
-#' into history arrays). Day 1 initialises pools; main loop (days 2+) updates
-#' compartments based on infection rate, latency exit, and recovery.
-#'
-#' @param duration Simulation duration (integer days).
-#' @param onset_idx 1-indexed day of primary inoculum injection (integer).
-#' @param H0 Initial healthy sites (integer).
-#' @param Iprim Vector of primary inoculum injection on each day (numeric).
-#' @param Rc Daily infection rate (numeric vector, length = duration).
-#' @param p_days Daily latent period (numeric vector, length = duration).
-#' @param i_days Daily infectious period (numeric vector, length = duration).
-#' @param RRG_vals Daily relative growth rate (numeric vector).
-#' @param RRS_vals Daily relative senescence rate (numeric vector).
-#' @param a_vals Daily aggregation coefficient (numeric vector, \ifelse{latex}{\out{$\geq$}}{>=} 1).
-#' @param Sx Maximum site capacity (integer).
-#'
-#' @returns A [data.table::data.table()] with columns:
-#'   * `sites`, `latent`, `infectious`, `removed`, `senesced`: state vars
-#'   * `rateinf`, `rlex`, `rtransfer`, `rremoved`, `rgrowth`, `rsenesced`: flow rates
-#'   * `diseased`, `intensity`: derived
-#'
-#' @details
-#' **rlex** is always 0 in this variant (no lesion expansion).
-#'
-#' **Cumulative Sum Optimisation:**
-#' Instead of summing over a sliding window (latent/infectious durations),
-#' this implementation maintains `cs_lat` and `cs_inf` (cumulative sums of
-#' latency inflows and infectious inflows). The count of sites currently
-#' infectious is: `cs_inf[t] - cs_inf[t - i_days[t] - 2]`, avoiding O(n)
-#' inner loops.
-#'
-#' @keywords internal
-#' @autoglobal
-#' @dev
-.seir_core_no_lex <- function(
-  duration,
-  onset_idx,
-  H0,
-  Iprim,
-  Rc,
-  p_days,
-  i_days,
-  RRG_vals,
-  RRS_vals,
-  a_vals,
-  Sx
-) {
-  sites <- latent <- infectious <- removed <- senesced <- numeric(duration)
-  latency <- infectious_flow <- numeric(duration)
-  rateinf <- rlex <- rtransfer <- rremoved <- rgrowth <- rsenesced <- numeric(
-    duration
-  )
-  now_latent <- now_infectious <- diseased <- numeric(duration)
-  cs_lat <- cs_inf <- numeric(duration)
-
-  # Day 1
-  sites[1L] <- H0
-  rsenesced[1L] <- RRS_vals[1L] * sites[1L]
-  senesced[1L] <- rsenesced[1L]
-  rgrowth[1L] <- RRG_vals[1L] * sites[1L] * (1 - (sites[1L] / Sx))
-  rateinf[1L] <- if (1L == onset_idx) Iprim[1L] else 0
-
-  # Loop
-  for (t in 2:duration) {
-    lat_src <- t - floor(p_days[t]) + 2L
-    inf_src <- t - floor(i_days[t])
-
-    removed_today <- if (inf_src > 1L) infectious_flow[inf_src - 1L] else 0
-
-    sites[t] <- max(
-      0,
-      sites[t - 1L] + rgrowth[t - 1L] - rateinf[t - 1L] - rsenesced[t - 1L]
-    )
-    rsenesced[t] <- removed_today + RRS_vals[t] * sites[t]
-    senesced[t] <- senesced[t - 1L] + rsenesced[t]
-
-    latency[t] <- rateinf[t - 1L]
-    cs_lat[t] <- cs_lat[t - 1L] + latency[t]
-
-    win_lat0 <- if (lat_src > 2L) cs_lat[lat_src - 2L] else 0
-    now_latent[t] <- cs_lat[t] - win_lat0
-    rtransfer[t] <- if (lat_src > 1L) latency[lat_src - 1L] else 0
-
-    infectious_flow[t] <- rtransfer[t]
-    cs_inf[t] <- cs_inf[t - 1L] + infectious_flow[t]
-    win_inf0 <- if (inf_src > 2L) cs_inf[inf_src - 2L] else 0
-    now_infectious[t] <- cs_inf[t] - win_inf0
-
-    removed[t] <- cs_inf[t] - now_infectious[t]
-    diseased[t] <- now_latent[t] + now_infectious[t] + removed[t]
-
-    total_cur <- sites[t] + diseased[t]
-    COFR <- if (total_cur > 0) 1 - (diseased[t] / total_cur) else 1
-    COFR <- min(1, max(0, COFR))
-
-    rateinf[t] <- if (t == onset_idx) {
-      Iprim[t]
-    } else {
-      now_infectious[t] * Rc[t] * (COFR^a_vals[t])
-    }
-
-    total_sites <- sites[t] + diseased[t]
-    rgrowth[t] <- RRG_vals[t] * sites[t] * (1 - (total_sites / Sx))
-  }
-
-  intensity <- ifelse(
-    (sites + now_latent + now_infectious) > 0,
-    (now_latent + now_infectious) / (sites + now_latent + now_infectious),
-    0
-  )
-
-  data.table(
-    sites = sites,
-    latent = now_latent,
-    infectious = now_infectious,
-    removed = removed,
-    senesced = senesced,
-    rateinf = rateinf,
-    rlex = numeric(duration),
-    rtransfer = rtransfer,
-    rremoved = c(0, diff(removed)),
-    rgrowth = rgrowth,
-    rsenesced = rsenesced,
-    diseased = diseased,
-    intensity = intensity
-  )
-}
-
-#' SEIR Core Simulation (With Lesion Expansion)
-#'
-#' Internal workhorse for SEIR model with lesion expansion enabled. Extends
-#' the standard SEIR model by adding a direct H→I pathway, allowing healthy
-#' sites to become infectious without passing through the latent stage.
-#'
-#' @section Algorithm:
-#'
-#' Uses a two-stage update to avoid circular dependency:
-#' 1. Compute windowed infectious sites before today's lesion expansion
-#' 2. Compute rlex from pre-expansion infectious count and crowding factor
-#' 3. Finalise infectious window including today's lesion expansion
-#'
-#' This ensures that *Rc*-driven infections and lesion expansion are
-#' properly sequenced and both respond to the same crowding factor.
-#'
-#' @param duration Simulation duration (integer days).
-#' @param onset_idx 1-indexed day of primary inoculum injection (integer).
-#' @param H0 Initial healthy sites (integer).
-#' @param Iprim Vector of primary inoculum injection on each day (numeric).
-#' @param Rc Daily infection rate (numeric vector, length = duration).
-#' @param p_days Daily latent period (numeric vector, length = duration).
-#' @param i_days Daily infectious period (numeric vector, length = duration).
-#' @param RRG_vals Daily relative growth rate (numeric vector).
-#' @param RRS_vals Daily relative senescence rate (numeric vector).
-#' @param RRLEX_vals Daily lesion expansion rate (numeric vector).
-#' @param a_vals Daily aggregation coefficient (numeric vector, \ifelse{latex}{\out{$\geq$}}{>=} 1).
-#' @param Sx Maximum site capacity (integer).
-#'
-#' @returns A [data.table::data.table()] with columns:
-#'   * `sites`, `latent`, `infectious`, `removed`, `senesced`: state vars
-#'   * `rateinf`, `rlex`, `rtransfer`, `rremoved`, `rgrowth`, `rsenesced`: flow rates
-#'   * `diseased`, `intensity`: derived
-#'
-#' @details
-#' **Lesion Expansion (rlex):**
-#' On day t, computed as:
-#' ```
-#' rlex[t] = RRLEX_vals[t] × now_infectious[t-from-stage-A] × COFR
-#' ```
-#' where COFR = 1 - (diseased / total_living). This reduces direct lesion
-#' expansion in crowded conditions, similar to *Rc*-driven infection.
-#'
-#' @keywords internal
-#' @autoglobal
-#' @dev
-.seir_core_with_lex <- function(
-  duration,
-  onset_idx,
-  H0,
-  Iprim,
-  Rc,
-  p_days,
-  i_days,
-  RRG_vals,
-  RRS_vals,
-  RRLEX_vals,
-  a_vals,
-  Sx
-) {
-  sites <- latent <- infectious <- removed <- senesced <- numeric(duration)
-  latency <- infectious_flow <- numeric(duration)
-  rateinf <- rlex <- rtransfer <- rremoved <- rgrowth <- rsenesced <- numeric(
-    duration
-  )
-  now_latent <- now_infectious <- diseased <- numeric(duration)
-  cs_lat <- cs_inf <- numeric(duration)
-
-  # Day 1
-  sites[1L] <- H0
-  rsenesced[1L] <- RRS_vals[1L] * sites[1L]
-  senesced[1L] <- rsenesced[1L]
-  rgrowth[1L] <- RRG_vals[1L] * sites[1L] * (1 - (sites[1L] / Sx))
-  rateinf[1L] <- if (1L == onset_idx) Iprim[1L] else 0
-
-  for (t in 2:duration) {
-    lat_src <- t - floor(p_days[t]) + 2L
-    inf_src <- t - floor(i_days[t])
-
-    removed_today <- if (inf_src > 1L) infectious_flow[inf_src - 1L] else 0
-
-    sites[t] <- max(
-      0,
-      sites[t - 1L] +
-        rgrowth[t - 1L] -
-        rateinf[t - 1L] -
-        rsenesced[t - 1L] -
-        rlex[t - 1L]
-    )
-    rsenesced[t] <- removed_today + RRS_vals[t] * sites[t]
-    senesced[t] <- senesced[t - 1L] + rsenesced[t]
-
-    latency[t] <- rateinf[t - 1L]
-    cs_lat[t] <- cs_lat[t - 1L] + latency[t]
-    win_lat0 <- if (lat_src > 2L) cs_lat[lat_src - 2L] else 0
-    now_latent[t] <- cs_lat[t] - win_lat0
-
-    rtransfer[t] <- if (lat_src > 1L) latency[lat_src - 1L] else 0
-
-    # Stage A: infectious window *before* today's lesion expansion
-    inf_wo_lex <- rtransfer[t]
-    cs_pre <- cs_inf[t - 1L] + inf_wo_lex
-    win_inf0_pre <- if (inf_src > 2L) cs_inf[inf_src - 2L] else 0
-    now_inf_pre <- cs_pre - win_inf0_pre
-
-    # COFR from pre-lex states
-    removed_pre <- cs_pre - now_inf_pre
-    diseased_pre <- now_latent[t] + now_inf_pre + removed_pre
-    total_cur <- sites[t] + diseased_pre
-    COFR <- if (total_cur > 0) 1 - (diseased_pre / total_cur) else 1
-    COFR <- min(1, max(0, COFR))
-
-    # Today's lesion expansion
-    rlex[t] <- RRLEX_vals[t] * now_inf_pre * max(0, COFR)
-
-    # Finalise infectious window including lesion expansion
-    infectious_flow[t] <- rtransfer[t] + rlex[t]
-    cs_inf[t] <- cs_inf[t - 1L] + infectious_flow[t]
-    win_inf0 <- if (inf_src > 2L) cs_inf[inf_src - 2L] else 0
-    now_infectious[t] <- cs_inf[t] - win_inf0
-
-    removed[t] <- cs_inf[t] - now_infectious[t]
-    diseased[t] <- now_latent[t] + now_infectious[t] + removed[t]
-
-    rateinf[t] <- if (t == onset_idx) {
-      Iprim[t]
-    } else {
-      now_infectious[t] * Rc[t] * (COFR^a_vals[t])
-    }
-
-    total_sites <- sites[t] + diseased[t]
-    rgrowth[t] <- RRG_vals[t] * sites[t] * (1 - (total_sites / Sx))
-  }
-
-  intensity <- ifelse(
-    (sites + now_latent + now_infectious) > 0,
-    (now_latent + now_infectious) / (sites + now_latent + now_infectious),
-    0
-  )
-
-  data.table(
-    sites = sites,
-    latent = now_latent,
-    infectious = now_infectious,
-    removed = removed,
-    senesced = senesced,
-    rateinf = rateinf,
-    rlex = rlex,
-    rtransfer = rtransfer,
-    rremoved = c(0, diff(removed)),
-    rgrowth = rgrowth,
-    rsenesced = rsenesced,
-    diseased = diseased,
-    intensity = intensity
-  )
 }
 
 #' Calculate Development Stage (DVS) from Thermal Time
@@ -1273,80 +977,6 @@ seir <- function(
   Iprim[onset_idx] <- I0
 
   list(Iprim = Iprim, onset_idx = onset_idx)
-}
-
-#' Dispatch to SEIR Core Engine Variant
-#'
-#' Internal helper that chooses between core simulators with or without lesion
-#' expansion.
-#'
-#' @param lex_on Logical scalar; if `TRUE`, use `.seir_core_with_lex()`,
-#'   otherwise `.seir_core_no_lex()`.
-#' @param duration Integer simulation length.
-#' @param onset_idx Integer day index for primary inoculum.
-#' @param H0 Initial healthy sites.
-#' @param Iprim Primary inoculum vector.
-#' @param Rc Daily infection-rate vector.
-#' @param p_days Daily latent-period vector.
-#' @param i_days Daily infectious-period vector.
-#' @param RRG_vals Daily growth-rate vector.
-#' @param RRS_vals Daily senescence-rate vector.
-#' @param a_vals Daily aggregation-coefficient vector.
-#' @param Sx Carrying capacity (max sites).
-#' @param RRLEX_vals Daily lesion-expansion vector; required only when
-#'   `lex_on = TRUE`.
-#'
-#' @returns A `data.table` produced by the selected core simulator.
-#'
-#' @seealso [.seir_core_no_lex()], [.seir_core_with_lex()], [seir()]
-#' @autoglobal
-#' @keywords internal
-#' @dev
-.run_seir_core <- function(
-  lex_on,
-  duration,
-  onset_idx,
-  H0,
-  Iprim,
-  Rc,
-  p_days,
-  i_days,
-  RRG_vals,
-  RRS_vals,
-  a_vals,
-  Sx,
-  RRLEX_vals = NULL
-) {
-  if (lex_on) {
-    .seir_core_with_lex(
-      duration,
-      onset_idx,
-      H0,
-      Iprim,
-      Rc,
-      p_days,
-      i_days,
-      RRG_vals,
-      RRS_vals,
-      RRLEX_vals,
-      a_vals,
-      Sx
-    )
-  } else {
-    .seir_core_no_lex(
-      duration,
-      onset_idx,
-      H0,
-      Iprim,
-      Rc,
-      p_days,
-      i_days,
-      RRG_vals,
-      RRS_vals,
-      a_vals,
-      Sx
-    )
-  }
 }
 
 #' Finalise SEIR Output Table and Attributes

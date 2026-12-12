@@ -56,9 +56,9 @@ seir(
 \item{emergence}{Plant emergence (transplanting for rice) date in
 \code{YYYY-MM-DD} format (character).}
 
-\item{onset}{Days until disease onset \strong{after emergence date} (1-indexed
+\item{onset}{Simulation day of primary inoculation (1-indexed
 integer). Value of 1 means disease begins on emergence day. When comparing
-with legacy SEIR(), use \code{legacy_onset = onset - 1}.}
+with the supplied 2009 legacy SEIR(), the same onset value aligns calendar dates.}
 
 \item{duration}{Growing season length / simulation duration (integer days).
 Table 1 in Savary \emph{et al.} (2012) discusses typical ranges per rice crop.
@@ -67,7 +67,7 @@ This value \emph{must be} >2, but a warning is emitted for values <80 days.}
 \item{H0}{Initial healthy sites (integer). Starting condition for compartment
 H at emergence. Typically 1000 or proportional to plant canopy size.}
 
-\item{I0}{Initial infective sites (integer). Inoculum at \code{onset} day.
+\item{I0}{Requested primary infections (integer) at \code{onset}, limited by healthy tissue.
 Becomes infectious after \code{p} days.}
 
 \item{RcA}{Age-based modifier for basic infection rate \emph{Rc} (numeric matrix).
@@ -96,6 +96,7 @@ reflect cultivar resistance (see Kim \emph{et al.} 2015 for details).}
 \item Integer: constant duration across growing season
 \item Numeric vector: interpolated against age values
 \item Function: \code{f(TEMP)} to calculate latent days based on daily temperature
+Periods must be finite and at least one day. Variable periods accumulate daily development at rate \code{1/p}.
 Table 1 in Savary \emph{et al.} (2012).
 }}
 
@@ -267,12 +268,12 @@ The model tracks five site compartments over time:
 
 Daily transitions are driven by:
 \itemize{
-\item Infection rate: \eqn{R_c \times I \times \left(1 - \frac{D}{S_x}\right)^a}{Rc * I * (1 - D/Sx)^a}
+\item Infection rate: \eqn{R_c \times I \times \left(1 - \frac{D}{H+D}\right)^a}{Rc * I * (1 - D/(H+D))^a}
 (corrected for crowding & aggregation)
 \item Latency progression: E→I after \code{p} days
 \item Recovery: I→R after \code{i} days
 \item Growth: H increases based on \code{RRG} (if room available)
-\item Senescence: H and R decrease based on \code{RRS}
+\item Senescence: H transfers to S based on \code{RRS}
 \item Lesion expansion (optional): H→I directly via \code{RRLEX}
 }
 }
@@ -283,19 +284,23 @@ Daily transitions are driven by:
 At any day, the constraint is:
 \deqn{
   \text{sites}_t + \text{latent}_t + \text{infectious}_t + \text{removed}_t + \text{senesced}_t
-  = H_0 + \text{growth}_t - \text{senescence}_t
-}{sites[t] + latent[t] + infectious[t] + removed[t] + senesced[t] = H0 + cumulative_growth[t] - cumulative_senescence[t]}
-Accumulated growth is \code{sum(rgrowth)} and accumulated senescence is
-\code{sum(rsenesced)}. Small numerical deviations may occur due to floating-point
-arithmetic.
+  = H_0 + \text{growth}_t
+}{sites[t] + latent[t] + infectious[t] + removed[t] + senesced[t] = H0 + cumulative_growth[t]}
+Cumulative growth through day t is \code{cumsum(rgrowth)[t]}. Small numerical
+deviations may occur due to floating-point arithmetic.
+States and flows are end-of-day values. Existing cohorts mature first;
+new infections and lesion expansion enter at the end of the day.
+Infection, expansion and physiological senescence compete proportionally
+for opening healthy sites when demand exceeds supply. Growth is nonnegative
+and limited by remaining capacity; new growth is available the next day.
 }
 
 \section{\emph{a} -- Aggregation Details}{
 
 
 The infection rate is computed as:
-\deqn{\text{new infections} = I \times R_c \times \left(1 - \frac{D}{S_x}\right)^a}{new_infections = I * Rc * (1 - D/Sx)^a}
-where \code{D} = diseased sites, \code{Sx} = carrying capacity, and \code{a} is the
+\deqn{\text{new infections} = I \times R_c \times \left(1 - \frac{D}{H+D}\right)^a}{new_infections = I * Rc * (1 - D/(H+D))^a}
+where \code{D} = diseased sites, \code{H} = healthy sites, and \code{a} is the
 aggregation coefficient:
 \itemize{
 \item \strong{a = 1} (random, binomial): Assumes pathogen can access all healthy sites
@@ -331,12 +336,11 @@ to be included. By default, \code{\link[=get_wth]{get_wth()}} and \code{\link[=f
 
 
 When \code{RRLEX > 0}, the model adds a direct pathway H→I, bypassing latency:
-\deqn{\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{S_x}\right)}{rlex[t] = RRLEX * I[t] * (1 - D/Sx)}
+\deqn{\text{rlex}_t = RRLEX \times I_t \times \left(1 - \frac{D}{H+D}\right)}{rlex[t] = RRLEX * I[t] * (1 - D/(H+D))}
 
-Lesion expansion is computed in a two-stage update to avoid circular
-dependency: (1) compute pre-expansion infectious sites, (2) compute rlex,
-(3) finalise infectious count. This ensures that \emph{Rc}-driven infections and
-lesion expansion are properly sequenced.
+Infection and expansion use infectious sites after maturation and removal,
+but before new expansion. Newly expanded sites cannot transmit until the
+following daily step. Expansion is deducted from healthy sites immediately.
 }
 
 \examples{
